@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Matrices Élémentaires MGD - Transformation Solide × Articulaire</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 25px; font-size: 15px; background-color: white; color: #222; }
+        h2 { color: #003366; }
+        h3 { color: #0056b3; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 25px; }
+        .math-container { background-color: #f8f9fa; padding: 15px 20px; border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 22px; overflow-x: auto; box-shadow: 2px 2px 5px rgba(0,0,0,0.04); }
+        table { border-collapse: collapse; margin: 15px 0 25px 0; width: 100%; max-width: 950px; }
+        th, td { border: 1px solid #bbb; padding: 8px 12px; text-align: center; }
+        th { background-color: #e9ecef; color: #003366; }
+    </style>
+</head>
+<body>
+    <h2>Matrices Élémentaires du MGD — Méthode Transformation Solide × Transformation Articulaire</h2>
+    <p>Formulation canonique (<i>"Tout Roule"</i>) basée sur les repères natifs du Niryo Ned2 (URDF) permettant de prendre en compte directement les doubles décalages \((x, y)\) sans repère intermédiaire artificiel :</p>
+    <div class="math-container">
+        $$ ^iT_{i+1} = \underbrace{^iT_{solide}}_{\text{Translation + Rotation fixe dans } R_i} \times \underbrace{T_{articulaire}(J_{i+1})}_{\text{Rotation } \text{Rot}(Z, J_{i+1})} \quad \text{avec} \quad C_i = \cos(J_i),\; S_i = \sin(J_i) $$
+    </div>
+
+    <h3>Tableau des paramètres géométriques et transformations (URDF Niryo Ned2)</h3>
+    <table>
+        <tr>
+            <th>Transition</th>
+            <th>\(R_0 \to R_1\)</th>
+            <th>\(R_1 \to R_2\)</th>
+            <th>\(R_2 \to R_3\)</th>
+            <th>\(R_3 \to R_4\)</th>
+            <th>\(R_4 \to R_5\)</th>
+            <th>\(R_5 \to R_6\)</th>
+            <th>\(R_6 \to R_{E'}\)</th>
+            <th>\(R_{E'} \to R_E\)</th>
+        </tr>
+        <tr>
+            <td><b>Paramètres</b></td>
+            <td>\(L_0 = 101,30\text{ mm}\)</td>
+            <td>\(L_1 = 65,00\text{ mm}\)</td>
+            <td>\(L_{2x} = 12,00\text{ mm}\)<br>\(L_2 = 221,00\text{ mm}\)</td>
+            <td>\(L_{3x} = 32,50\text{ mm}\)<br>\(L_3 = 65,00\text{ mm}\)</td>
+            <td>\(L_4 = 170,00\text{ mm}\)</td>
+            <td>\(L_{5x} = 9,25\text{ mm}\)<br>\(L_5 = 19,70\text{ mm}\)</td>
+            <td>\(L_6 = 113,50\text{ mm}\)</td>
+            <td>\(L_E = 0\text{ mm}\)<br>\((O_{E'} = O_E)\)</td>
+        </tr>
+        <tr>
+            <td><b>Translation Solide</b></td>
+            <td>\((0,\; 0,\; L_0)^T\)</td>
+            <td>\((0,\; 0,\; L_1)^T\)</td>
+            <td>\((L_{2x},\; L_2,\; 0)^T\)</td>
+            <td>\((L_{3x},\; -L_3,\; 0)^T\)</td>
+            <td>\((0,\; 0,\; L_4)^T\)</td>
+            <td>\((L_{5x},\; -L_5,\; 0)^T\)</td>
+            <td>\((0,\; 0,\; L_6)^T\)</td>
+            <td>\((0,\; 0,\; 0)^T\)</td>
+        </tr>
+        <tr>
+            <td><b>Rotation Solide</b></td>
+            <td>\(I_{3\times 3}\)</td>
+            <td>\(\text{Rot}(X_1, +\frac{\pi}{2})\)</td>
+            <td>\(\text{Rot}(Z_2, +\frac{\pi}{2})\)</td>
+            <td>\(\text{Rot}(X_3, +\frac{\pi}{2})\)</td>
+            <td>\(\text{Rot}(X_4, -\frac{\pi}{2})\)</td>
+            <td>\(\text{Rot}(X_5, +\frac{\pi}{2})\)</td>
+            <td>\(I_{3\times 3}\)</td>
+            <td>\(\text{Rot}(Y_{E'}, -\frac{\pi}{2}) \cdot \text{Rot}(X_{E'}, \pi)\)</td>
+        </tr>
+        <tr>
+            <td><b>Rotation Articulaire</b></td>
+            <td>\(\text{Rot}(Z_1, J_1)\)</td>
+            <td>\(\text{Rot}(Z_2, J_2)\)</td>
+            <td>\(\text{Rot}(Z_3, J_3)\)</td>
+            <td>\(\text{Rot}(Z_4, J_4)\)</td>
+            <td>\(\text{Rot}(Z_5, J_5)\)</td>
+            <td>\(\text{Rot}(Z_6, J_6)\)</td>
+            <td>\(I_{3\times 3}\) (Fixe)</td>
+            <td>\(I_{3\times 3}\) (Fixe)</td>
+        </tr>
+    </table>
+
+    <div class="math-container">
+        <h3>1. Passage \(R_0 \to R_1\) : Matrice \(^0T_1\)</h3>
+        $$ ^0T_1 = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 1 & 0 & 0\\0 & 0 & 1 & L_{0}\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{1} & - S_{1} & 0 & 0\\S_{1} & C_{1} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}C_{1} & - S_{1} & 0 & 0\\S_{1} & C_{1} & 0 & 0\\0 & 0 & 1 & L_{0}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>2. Passage \(R_1 \to R_2\) : Matrice \(^1T_2\)</h3>
+        $$ ^1T_2 = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & C_{\pi/2} & -S_{\pi/2} & 0\\0 & S_{\pi/2} & C_{\pi/2} & L_1\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{2} & - S_{2} & 0 & 0\\S_{2} & C_{2} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & -1 & 0\\0 & 1 & 0 & L_{1}\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{2} & - S_{2} & 0 & 0\\S_{2} & C_{2} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}C_{2} & - S_{2} & 0 & 0\\0 & 0 & -1 & 0\\S_{2} & C_{2} & 0 & L_{1}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>3. Passage \(R_2 \to R_3\) : Matrice \(^2T_3\) (Double décalage \(L_{2x}, L_2\))</h3>
+        $$ ^2T_3 = \left[\begin{matrix}C_{\pi/2} & -S_{\pi/2} & 0 & L_{2x}\\S_{\pi/2} & C_{\pi/2} & 0 & L_2\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{3} & - S_{3} & 0 & 0\\S_{3} & C_{3} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}0 & -1 & 0 & L_{2x}\\1 & 0 & 0 & L_{2}\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{3} & - S_{3} & 0 & 0\\S_{3} & C_{3} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}- S_{3} & - C_{3} & 0 & L_{2x}\\C_{3} & - S_{3} & 0 & L_{2}\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>4. Passage \(R_3 \to R_4\) : Matrice \(^3T_4\) (Double décalage \(L_{3x}, -L_3\))</h3>
+        $$ ^3T_4 = \left[\begin{matrix}1 & 0 & 0 & L_{3x}\\0 & C_{\pi/2} & -S_{\pi/2} & -L_3\\0 & S_{\pi/2} & C_{\pi/2} & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{4} & - S_{4} & 0 & 0\\S_{4} & C_{4} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}1 & 0 & 0 & L_{3x}\\0 & 0 & -1 & - L_{3}\\0 & 1 & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{4} & - S_{4} & 0 & 0\\S_{4} & C_{4} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}C_{4} & - S_{4} & 0 & L_{3x}\\0 & 0 & -1 & - L_{3}\\S_{4} & C_{4} & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>5. Passage \(R_4 \to R_5\) : Matrice \(^4T_5\)</h3>
+        $$ ^4T_5 = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & C_{-\pi/2} & -S_{-\pi/2} & 0\\0 & S_{-\pi/2} & C_{-\pi/2} & L_4\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{5} & - S_{5} & 0 & 0\\S_{5} & C_{5} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 0 & 1 & 0\\0 & -1 & 0 & L_{4}\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{5} & - S_{5} & 0 & 0\\S_{5} & C_{5} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}C_{5} & - S_{5} & 0 & 0\\0 & 0 & 1 & 0\\- S_{5} & - C_{5} & 0 & L_{4}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>6. Passage \(R_5 \to R_6\) : Matrice \(^5T_6\) (Double décalage \(L_{5x}, -L_5\))</h3>
+        $$ ^5T_6 = \left[\begin{matrix}1 & 0 & 0 & L_{5x}\\0 & C_{\pi/2} & -S_{\pi/2} & -L_5\\0 & S_{\pi/2} & C_{\pi/2} & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{6} & - S_{6} & 0 & 0\\S_{6} & C_{6} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}1 & 0 & 0 & L_{5x}\\0 & 0 & -1 & - L_{5}\\0 & 1 & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] \left[\begin{matrix}C_{6} & - S_{6} & 0 & 0\\S_{6} & C_{6} & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}C_{6} & - S_{6} & 0 & L_{5x}\\0 & 0 & -1 & - L_{5}\\S_{6} & C_{6} & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>7. Passage Poignet \(R_6 \to R_{E'} \to R_E\) : Matrices \(^6T_{E'}\), \(^{E'}T_E\) et \(^6T_E\)</h3>
+        $$ ^6T_{E'} = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & C_0 & -S_0 & 0\\0 & S_0 & C_0 & L_6\\0 & 0 & 0 & 1\end{matrix}\right] = \left[\begin{matrix}1 & 0 & 0 & 0\\0 & 1 & 0 & 0\\0 & 0 & 1 & L_{6}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+        <br>
+        $$ ^{E'}R_E = \text{Rot}(Y, -\frac{\pi}{2}) \times \text{Rot}(X, \pi) = \left[\begin{matrix}0 & 0 & -1\\0 & 1 & 0\\1 & 0 & 0\end{matrix}\right] \left[\begin{matrix}1 & 0 & 0\\0 & -1 & 0\\0 & 0 & -1\end{matrix}\right] = \left[\begin{matrix}0 & 0 & 1\\0 & -1 & 0\\1 & 0 & 0\end{matrix}\right] \implies ^{E'}T_E = \left[\begin{matrix}0 & 0 & 1 & 0\\0 & -1 & 0 & 0\\1 & 0 & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] $$
+        <br>
+        $$ ^6T_E = ^6T_{E'} \times ^{E'}T_E = \left[\begin{matrix}0 & 0 & 1 & 0\\0 & -1 & 0 & 0\\1 & 0 & 0 & L_{6}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+</body>
+</html>

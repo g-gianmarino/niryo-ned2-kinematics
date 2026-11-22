@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Matrice de Rotation 0R6 — Niryo Ned2 (Solide × Articulaire)</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 30px auto;
+            max-width: 1180px;
+            padding: 0 24px;
+            font-size: 15px;
+            background-color: #ffffff;
+            color: #222;
+            line-height: 1.5;
+        }
+        h2 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        h3 {
+            color: #0056b3;
+            border-bottom: 1px solid #d0d7de;
+            padding-bottom: 5px;
+            margin-top: 4px;
+            margin-bottom: 14px;
+        }
+        .subtitle {
+            color: #444;
+            margin-bottom: 24px;
+        }
+        .note {
+            color: #555;
+            font-style: italic;
+            font-size: 13.5px;
+            margin: 6px 0 12px 0;
+        }
+        .math-container {
+            background-color: #f8f9fa;
+            padding: 20px 24px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 26px;
+            overflow-x: auto;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+        .capture-box {
+            background-color: #ffffff;
+            border: 1.5px solid #003366;
+            border-radius: 8px;
+            padding: 22px 26px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            box-shadow: 0 3px 10px rgba(0, 51, 102, 0.07);
+        }
+        .capture-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #003366;
+            margin: 0 0 12px 0;
+        }
+        .axis-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .axis-card {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-left: 5px solid #0056b3;
+            border-radius: 6px;
+            padding: 12px 18px;
+            overflow-x: auto;
+        }
+        .axis-x { border-left-color: #c0392b; }
+        .axis-y { border-left-color: #27ae60; }
+        .axis-z { border-left-color: #2980b9; }
+        .axis-label {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .axis-x .axis-label { color: #c0392b; }
+        .axis-y .axis-label { color: #27ae60; }
+        .axis-z .axis-label { color: #2980b9; }
+        @media print {
+            body { margin: 10px; max-width: none; }
+            .math-container, .capture-box { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <h2>Matrice de Rotation \(^0R_6\) — Niryo Ned2 (Solide × Articulaire)</h2>
+    <p class="subtitle">Sous-matrice de rotation \(3 \times 3\) issue de \(^0T_6 = ^0T_4 \times ^4T_6\) (repères natifs URDF, avec \(C_i = \cos(J_i)\), \(S_i = \sin(J_i)\), \(C_{23} = \cos(J_2 + J_3)\) et \(S_{23} = \sin(J_2 + J_3)\)).</p>
+
+    <div class="capture-box">
+        <div class="capture-title">1. Matrice de rotation complète \(^0R_6\) (3×3) — Prête pour le rapport</div>
+        $$ ^0R_6 = \left[\begin{matrix}- C_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) + S_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) & C_{1} C_{5} C_{23} - S_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\\- C_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) & C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) + S_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) & C_{5} C_{23} S_{1} - S_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right)\\C_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right) - C_{23} S_{4} S_{6} & - C_{6} C_{23} S_{4} - S_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right) & C_{4} C_{23} S_{5} + C_{5} S_{23}\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>2. Construction par produit matriciel : \(^0R_6 = ^0R_4 \times ^4R_6\)</h3>
+        <p class="note">Séparation entre l'orientation du porteur (\(^0R_4\)) et celle du poignet (\(^4R_6\)) :</p>
+        $$ ^0R_6 = \underbrace{\left[\begin{matrix}- C_{1} C_{4} S_{23} + S_{1} S_{4} & C_{1} S_{4} S_{23} + C_{4} S_{1} & C_{1} C_{23}\\- C_{1} S_{4} - C_{4} S_{1} S_{23} & - C_{1} C_{4} + S_{1} S_{4} S_{23} & C_{23} S_{1}\\C_{4} C_{23} & - C_{23} S_{4} & S_{23}\end{matrix}\right]}_{^0R_4 \;(\text{Porteur})} \times \underbrace{\left[\begin{matrix}C_{5} C_{6} & - C_{5} S_{6} & S_{5}\\S_{6} & C_{6} & 0\\- C_{6} S_{5} & S_{5} S_{6} & C_{5}\end{matrix}\right]}_{^4R_6 \;(\text{Poignet})} $$
+    </div>
+
+    <div class="math-container">
+        <h3>3. Détail des 9 composantes \(r_{ij}\) et vecteurs unitaires de \(R_6\) dans \(R_0\)</h3>
+        $$ ^0R_6 = \begin{bmatrix} \vec{x}_6 & \vec{y}_6 & \vec{z}_6 \end{bmatrix}_{R_0} = \begin{bmatrix} r_{11} & r_{12} & r_{13} \\ r_{21} & r_{22} & r_{23} \\ r_{31} & r_{32} & r_{33} \end{bmatrix} $$
+
+        <div class="axis-grid">
+            <div class="axis-card axis-x">
+                <div class="axis-label">1ère colonne — Axe \(^0\vec{x}_6\)</div>
+                $$ \begin{aligned}
+                r_{11} &= - C_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) \\
+                r_{21} &= - C_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) \\
+                r_{31} &= C_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right) - C_{23} S_{4} S_{6}
+                \end{aligned} $$
+            </div>
+
+            <div class="axis-card axis-y">
+                <div class="axis-label">2ème colonne — Axe \(^0\vec{y}_6\)</div>
+                $$ \begin{aligned}
+                r_{12} &= C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) + S_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) \\
+                r_{22} &= C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) + S_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) \\
+                r_{32} &= - C_{6} C_{23} S_{4} - S_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right)
+                \end{aligned} $$
+            </div>
+
+            <div class="axis-card axis-z">
+                <div class="axis-label">3ème colonne — Axe \(^0\vec{z}_6\) (axe de rotation de \(J_6\), utilisé dans \(J_\omega\) et \(^0R_6\,^6P_E\))</div>
+                $$ \begin{aligned}
+                r_{13} &= C_{1} C_{5} C_{23} - S_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right) \\
+                r_{23} &= C_{5} C_{23} S_{1} - S_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) \\
+                r_{33} &= C_{4} C_{23} S_{5} + C_{5} S_{23}
+                \end{aligned} $$
+            </div>
+        </div>
+    </div>
+
+    <div class="math-container">
+        <h3>4. Lien avec la matrice finale de l'effecteur \(^0R_E\)</h3>
+        <p class="note">La matrice \(^0R_E\) s'obtient directement par permutation et changement de signe des colonnes de \(^0R_6\) via la rotation fixe \(^6R_E\) :</p>
+        $$ ^0R_E = ^0R_6 \times ^6R_E = ^0R_6 \times \left[\begin{matrix}0 & 0 & 1\\0 & -1 & 0\\1 & 0 & 0\end{matrix}\right] = \begin{bmatrix} ^0\vec{z}_6 & -^0\vec{y}_6 & ^0\vec{x}_6 \end{bmatrix} $$
+    </div>
+</body>
+</html>

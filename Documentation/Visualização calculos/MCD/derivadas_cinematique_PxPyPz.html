@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Modèle Cinématique Direct (MCD) — Dérivées Partielles de Px, Py, Pz</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            font-size: 15px;
+            background-color: white;
+            color: #222;
+            line-height: 1.5;
+        }
+        h2 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 8px;
+        }
+        h3 {
+            color: #0056b3;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 5px;
+        }
+        .note {
+            color: #555;
+            font-style: italic;
+            font-size: 13.5px;
+            margin-bottom: 12px;
+        }
+        .math-container {
+            background-color: #f8f9fa;
+            padding: 16px 22px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            margin-bottom: 24px;
+            overflow-x: auto;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+    <h2>Modèle Cinématique Direct (MCD) — Dérivées Partielles Symboliques de \(P_x, P_y, P_z\)</h2>
+    <p>Calcul symbolique pur (sans substitution numérique) des dérivées partielles du vecteur position \(^0P_E\) par rapport à chaque variable articulaire \(J_1 \dots J_6\), formant la sous-matrice Jacobienne de translation \(J_v(q)\) (\(3 \times 6\)) du robot <b>Niryo Ned2</b> (méthode <i>Transformation Solide × Transformation Articulaire</i>).</p>
+
+    <div class="math-container">
+        <h3>Rappel — Définition de la Jacobienne de translation \(J_v(q)\)</h3>
+        $$ \begin{bmatrix} \dot{P}_x \\ \dot{P}_y \\ \dot{P}_z \end{bmatrix} = J_v(q)\,\dot{q} =
+        \begin{bmatrix}
+            \frac{\partial P_x}{\partial J_1} & \frac{\partial P_x}{\partial J_2} & \frac{\partial P_x}{\partial J_3} & \frac{\partial P_x}{\partial J_4} & \frac{\partial P_x}{\partial J_5} & \frac{\partial P_x}{\partial J_6} \\[6pt]
+            \frac{\partial P_y}{\partial J_1} & \frac{\partial P_y}{\partial J_2} & \frac{\partial P_y}{\partial J_3} & \frac{\partial P_y}{\partial J_4} & \frac{\partial P_y}{\partial J_5} & \frac{\partial P_y}{\partial J_6} \\[6pt]
+            \frac{\partial P_z}{\partial J_1} & \frac{\partial P_z}{\partial J_2} & \frac{\partial P_z}{\partial J_3} & \frac{\partial P_z}{\partial J_4} & \frac{\partial P_z}{\partial J_5} & \frac{\partial P_z}{\partial J_6}
+        \end{bmatrix}
+        \begin{bmatrix} \dot{J}_1 \\ \dot{J}_2 \\ \dot{J}_3 \\ \dot{J}_4 \\ \dot{J}_5 \\ \dot{J}_6 \end{bmatrix} $$
+    </div>
+
+    <div class="math-container">
+        <h3>Équations de position de départ (MGD)</h3>
+        <p class="note">Avec \(C_i = \cos(J_i)\), \(S_i = \sin(J_i)\), \(C_{23} = \cos(J_2 + J_3)\) et \(S_{23} = \sin(J_2 + J_3)\).</p>
+        $$ \begin{aligned}
+        P_x &= C_{1} \left(C_{2} L_{2x} - C_{4} C_{5} L_{5x} S_{23} - C_{4} (L_5 + L_6) S_{5} S_{23} + C_{5} C_{23} (L_5 + L_6) + C_{23} (L_3 + L_4) - C_{23} L_{5x} S_{5} - L_{2} S_{2} - L_{3x} S_{23}\right) + S_{1} \left(C_{5} L_{5x} S_{4} + (L_5 + L_6) S_{4} S_{5}\right) \\[8pt]
+        P_y &= C_{1} \left(- C_{5} L_{5x} S_{4} - (L_5 + L_6) S_{4} S_{5}\right) + S_{1} \left(C_{2} L_{2x} - C_{4} C_{5} L_{5x} S_{23} - C_{4} (L_5 + L_6) S_{5} S_{23} + C_{5} C_{23} (L_5 + L_6) + C_{23} (L_3 + L_4) - C_{23} L_{5x} S_{5} - L_{2} S_{2} - L_{3x} S_{23}\right) \\[8pt]
+        P_z &= C_{2} L_{2} + C_{23} \left(C_{4} C_{5} L_{5x} + C_{4} (L_5 + L_6) S_{5} + L_{3x}\right) + (L_0 + L_1) + L_{2x} S_{2} + S_{23} \left(C_{5} (L_5 + L_6) + (L_3 + L_4) - L_{5x} S_{5}\right)
+        \end{aligned} $$
+    </div>
+
+    
+    <div class="math-container">
+        <h3>1. Dérivées partielles par rapport à \(J_1\)</h3>
+        <p class="note">On remarque que \(\frac{\partial P_x}{\partial J_1} = -P_y\), \(\frac{\partial P_y}{\partial J_1} = +P_x\) et \(\frac{\partial P_z}{\partial J_1} = 0\) (rotation pure autour de l'axe vertical \(Z_0\)).</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_1} &= C_{1} \left(C_{5} L_{5x} S_{4} + (L_5 + L_6) S_{4} S_{5}\right) + S_{1} \left(- C_{2} L_{2x} + C_{4} C_{5} L_{5x} S_{23} + C_{4} (L_5 + L_6) S_{5} S_{23} - C_{5} C_{23} (L_5 + L_6) - C_{23} (L_3 + L_4) + C_{23} L_{5x} S_{5} + L_{2} S_{2} + L_{3x} S_{23}\right) \\[8pt]
+        \frac{\partial P_y}{\partial J_1} &= C_{1} \left(C_{2} L_{2x} - C_{4} C_{5} L_{5x} S_{23} - C_{4} (L_5 + L_6) S_{5} S_{23} + C_{5} C_{23} (L_5 + L_6) + C_{23} (L_3 + L_4) - C_{23} L_{5x} S_{5} - L_{2} S_{2} - L_{3x} S_{23}\right) + S_{1} \left(C_{5} L_{5x} S_{4} + (L_5 + L_6) S_{4} S_{5}\right) \\[8pt]
+        \frac{\partial P_z}{\partial J_1} &= 0
+        \end{aligned} $$
+    </div>
+    <div class="math-container">
+        <h3>2. Dérivées partielles par rapport à \(J_2\)</h3>
+        <p class="note">Dérivation en chaîne sur \(J_2\) : \(\frac{\partial C_2}{\partial J_2} = -S_2\), \(\frac{\partial S_2}{\partial J_2} = +C_2\), \(\frac{\partial C_{23}}{\partial J_2} = -S_{23}\) et \(\frac{\partial S_{23}}{\partial J_2} = +C_{23}\).</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_2} &= C_{1} \left(- C_{2} L_{2} - C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} - L_{2x} S_{2} + L_{5x} S_{5} S_{23}\right) \\[8pt]
+        \frac{\partial P_y}{\partial J_2} &= S_{1} \left(- C_{2} L_{2} - C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} - L_{2x} S_{2} + L_{5x} S_{5} S_{23}\right) \\[8pt]
+        \frac{\partial P_z}{\partial J_2} &= C_{2} L_{2x} + C_{23} \left(C_{5} (L_5 + L_6) + (L_3 + L_4) - L_{5x} S_{5}\right) - L_{2} S_{2} + S_{23} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5} - L_{3x}\right)
+        \end{aligned} $$
+    </div>
+    <div class="math-container">
+        <h3>3. Dérivées partielles par rapport à \(J_3\)</h3>
+        <p class="note">Les termes dépendant uniquement de \(J_2\) disparaissent ; seuls subsistent les termes en \(C_{23}\) et \(S_{23}\).</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_3} &= C_{1} \left(- C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} + L_{5x} S_{5} S_{23}\right) \\[8pt]
+        \frac{\partial P_y}{\partial J_3} &= S_{1} \left(- C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} + L_{5x} S_{5} S_{23}\right) \\[8pt]
+        \frac{\partial P_z}{\partial J_3} &= C_{23} \left(C_{5} (L_5 + L_6) + (L_3 + L_4) - L_{5x} S_{5}\right) + S_{23} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5} - L_{3x}\right)
+        \end{aligned} $$
+    </div>
+    <div class="math-container">
+        <h3>4. Dérivées partielles par rapport à \(J_4\)</h3>
+        <p class="note">Seuls les termes contenant \(C_4\) et \(S_4\) (à partir du poignet) dépendent de \(J_4\).</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_4} &= C_{1} \left(C_{5} L_{5x} S_{4} S_{23} + (L_5 + L_6) S_{4} S_{5} S_{23}\right) + S_{1} \left(C_{4} C_{5} L_{5x} + C_{4} (L_5 + L_6) S_{5}\right) \\[8pt]
+        \frac{\partial P_y}{\partial J_4} &= C_{1} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5}\right) + S_{1} \left(C_{5} L_{5x} S_{4} S_{23} + (L_5 + L_6) S_{4} S_{5} S_{23}\right) \\[8pt]
+        \frac{\partial P_z}{\partial J_4} &= C_{23} \left(- C_{5} L_{5x} S_{4} - (L_5 + L_6) S_{4} S_{5}\right)
+        \end{aligned} $$
+    </div>
+    <div class="math-container">
+        <h3>5. Dérivées partielles par rapport à \(J_5\)</h3>
+        <p class="note">Seuls les termes contenant \(C_5\) et \(S_5\) (longueurs \(L_{5x}\) et \(L_5 + L_6\)) dépendent de \(J_5\).</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_5} &= C_{1} \left(- C_{4} C_{5} (L_5 + L_6) S_{23} + C_{4} L_{5x} S_{5} S_{23} - C_{5} C_{23} L_{5x} - C_{23} (L_5 + L_6) S_{5}\right) + S_{1} \left(C_{5} (L_5 + L_6) S_{4} - L_{5x} S_{4} S_{5}\right) \\[8pt]
+        \frac{\partial P_y}{\partial J_5} &= C_{1} \left(- C_{5} (L_5 + L_6) S_{4} + L_{5x} S_{4} S_{5}\right) + S_{1} \left(- C_{4} C_{5} (L_5 + L_6) S_{23} + C_{4} L_{5x} S_{5} S_{23} - C_{5} C_{23} L_{5x} - C_{23} (L_5 + L_6) S_{5}\right) \\[8pt]
+        \frac{\partial P_z}{\partial J_5} &= C_{23} \left(C_{4} C_{5} (L_5 + L_6) - C_{4} L_{5x} S_{5}\right) + S_{23} \left(- C_{5} L_{5x} - (L_5 + L_6) S_{5}\right)
+        \end{aligned} $$
+    </div>
+    <div class="math-container">
+        <h3>6. Dérivées partielles par rapport à \(J_6\)</h3>
+        <p class="note">La rotation \(J_6\) s'effectue autour de l'axe \(Z_6\) passant directement par le centre de l'effecteur \(O_E\) : la position \((P_x, P_y, P_z)\) ne varie pas.</p>
+        $$ \begin{aligned}
+        \frac{\partial P_x}{\partial J_6} &= 0 \\[8pt]
+        \frac{\partial P_y}{\partial J_6} &= 0 \\[8pt]
+        \frac{\partial P_z}{\partial J_6} &= 0
+        \end{aligned} $$
+    </div>
+
+    <div class="math-container">
+        <h3>Matrice Jacobienne de translation complète \(J_v(q)\) (\(3 \times 6\))</h3>
+        <p class="note">Faites défiler horizontalement si nécessaire pour visualiser les 6 colonnes.</p>
+        $$ J_v(q) = \left[\begin{matrix}C_{1} \left(C_{5} L_{5x} S_{4} + (L_5 + L_6) S_{4} S_{5}\right) + S_{1} \left(- C_{2} L_{2x} + C_{4} C_{5} L_{5x} S_{23} + C_{4} (L_5 + L_6) S_{5} S_{23} - C_{5} C_{23} (L_5 + L_6) - C_{23} (L_3 + L_4) + C_{23} L_{5x} S_{5} + L_{2} S_{2} + L_{3x} S_{23}\right) & C_{1} \left(- C_{2} L_{2} - C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} - L_{2x} S_{2} + L_{5x} S_{5} S_{23}\right) & C_{1} \left(- C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} + L_{5x} S_{5} S_{23}\right) & C_{1} \left(C_{5} L_{5x} S_{4} S_{23} + (L_5 + L_6) S_{4} S_{5} S_{23}\right) + S_{1} \left(C_{4} C_{5} L_{5x} + C_{4} (L_5 + L_6) S_{5}\right) & C_{1} \left(- C_{4} C_{5} (L_5 + L_6) S_{23} + C_{4} L_{5x} S_{5} S_{23} - C_{5} C_{23} L_{5x} - C_{23} (L_5 + L_6) S_{5}\right) + S_{1} \left(C_{5} (L_5 + L_6) S_{4} - L_{5x} S_{4} S_{5}\right) & 0\\C_{1} \left(C_{2} L_{2x} - C_{4} C_{5} L_{5x} S_{23} - C_{4} (L_5 + L_6) S_{5} S_{23} + C_{5} C_{23} (L_5 + L_6) + C_{23} (L_3 + L_4) - C_{23} L_{5x} S_{5} - L_{2} S_{2} - L_{3x} S_{23}\right) + S_{1} \left(C_{5} L_{5x} S_{4} + (L_5 + L_6) S_{4} S_{5}\right) & S_{1} \left(- C_{2} L_{2} - C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} - L_{2x} S_{2} + L_{5x} S_{5} S_{23}\right) & S_{1} \left(- C_{4} C_{5} C_{23} L_{5x} - C_{4} C_{23} (L_5 + L_6) S_{5} - C_{5} (L_5 + L_6) S_{23} - C_{23} L_{3x} - (L_3 + L_4) S_{23} + L_{5x} S_{5} S_{23}\right) & C_{1} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5}\right) + S_{1} \left(C_{5} L_{5x} S_{4} S_{23} + (L_5 + L_6) S_{4} S_{5} S_{23}\right) & C_{1} \left(- C_{5} (L_5 + L_6) S_{4} + L_{5x} S_{4} S_{5}\right) + S_{1} \left(- C_{4} C_{5} (L_5 + L_6) S_{23} + C_{4} L_{5x} S_{5} S_{23} - C_{5} C_{23} L_{5x} - C_{23} (L_5 + L_6) S_{5}\right) & 0\\0 & C_{2} L_{2x} + C_{23} \left(C_{5} (L_5 + L_6) + (L_3 + L_4) - L_{5x} S_{5}\right) - L_{2} S_{2} + S_{23} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5} - L_{3x}\right) & C_{23} \left(C_{5} (L_5 + L_6) + (L_3 + L_4) - L_{5x} S_{5}\right) + S_{23} \left(- C_{4} C_{5} L_{5x} - C_{4} (L_5 + L_6) S_{5} - L_{3x}\right) & C_{23} \left(- C_{5} L_{5x} S_{4} - (L_5 + L_6) S_{4} S_{5}\right) & C_{23} \left(C_{4} C_{5} (L_5 + L_6) - C_{4} L_{5x} S_{5}\right) + S_{23} \left(- C_{5} L_{5x} - (L_5 + L_6) S_{5}\right) & 0\end{matrix}\right] $$
+    </div>
+</body>
+</html>

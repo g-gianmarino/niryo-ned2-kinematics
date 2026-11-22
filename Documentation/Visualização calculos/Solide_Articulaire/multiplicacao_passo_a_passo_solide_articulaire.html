@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Multiplication MGD - Transformation Solide × Articulaire</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; font-size: 14px; background-color: white; }
+        h3 { color: #0056b3; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        .math-container { background-color: #f8f9fa; padding: 15px; border: 1px solid #dee2e6; margin-bottom: 30px; overflow-x: auto; box-shadow: 2px 2px 5px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <h2>Multiplication Étape par Étape du MGD — Méthode Transformation Solide × Articulaire</h2>
+    <p>Cette page présente les produits matriciels intermédiaires deux à deux obtenus par la méthode <b>Transformation Solide × Transformation Articulaire</b> (sans repère intermédiaire \(R_{2'}\)), calculés via <b>Python (SymPy)</b> et rendus via <b>LaTeX / MathJax</b>.</p>
+    
+    <div class="math-container">
+        <h3>1. Matrice \(^0T_2 = ^0T_1 \times ^1T_2\)</h3>
+        $$ ^0T_2 = \left[\begin{matrix}C_{1} C_{2} & - C_{1} S_{2} & S_{1} & 0\\C_{2} S_{1} & - S_{1} S_{2} & - C_{1} & 0\\S_{2} & C_{2} & 0 & L_{0} + L_{1}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>2. Matrice \(^2T_4 = ^2T_3 \times ^3T_4\)</h3>
+        $$ ^2T_4 = \left[\begin{matrix}- C_{4} S_{3} & S_{3} S_{4} & C_{3} & C_{3} L_{3} + L_{2x} - L_{3x} S_{3}\\C_{3} C_{4} & - C_{3} S_{4} & S_{3} & C_{3} L_{3x} + L_{2} + L_{3} S_{3}\\S_{4} & C_{4} & 0 & 0\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>3. Matrice \(^4T_6 = ^4T_5 \times ^5T_6\)</h3>
+        $$ ^4T_6 = \left[\begin{matrix}C_{5} C_{6} & - C_{5} S_{6} & S_{5} & C_{5} L_{5x} + L_{5} S_{5}\\S_{6} & C_{6} & 0 & 0\\- C_{6} S_{5} & S_{5} S_{6} & C_{5} & C_{5} L_{5} + L_{4} - L_{5x} S_{5}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>4. Matrice \(^0T_4 = ^0T_2 \times ^2T_4\)</h3>
+        $$ ^0T_4 = \left[\begin{matrix}- C_{1} C_{4} S_{23} + S_{1} S_{4} & C_{1} S_{4} S_{23} + C_{4} S_{1} & C_{1} C_{23} & C_{1} \left(C_{2} L_{2x} + C_{23} L_{3} - L_{2} S_{2} - L_{3x} S_{23}\right)\\- C_{1} S_{4} - C_{4} S_{1} S_{23} & - C_{1} C_{4} + S_{1} S_{4} S_{23} & C_{23} S_{1} & S_{1} \left(C_{2} L_{2x} + C_{23} L_{3} - L_{2} S_{2} - L_{3x} S_{23}\right)\\C_{4} C_{23} & - C_{23} S_{4} & S_{23} & C_{2} L_{2} + C_{23} L_{3x} + L_{0} + L_{1} + L_{3} S_{23} + L_{2x} S_{2}\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>5. Matrice \(^0T_6 = ^0T_4 \times ^4T_6\)</h3>
+        $$ ^0T_6 = \left[\begin{matrix}- C_{1} C_{6} C_{23} S_{5} + C_{5} C_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & C_{1} C_{23} S_{5} S_{6} - C_{5} S_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) + C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & C_{1} C_{5} C_{23} + S_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) & C_{1} \left(C_{2} L_{2x} + C_{23} \left(L_{3} + L_{4}\right) - L_{2} S_{2} - L_{3x} S_{23}\right) + L_{5} \left(C_{1} C_{5} C_{23} + S_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right)\right) - L_{5x} \left(C_{1} C_{23} S_{5} - C_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right)\right)\\C_{5} C_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) - C_{6} C_{23} S_{1} S_{5} + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) & - C_{5} S_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) + C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) + C_{23} S_{1} S_{5} S_{6} & C_{5} C_{23} S_{1} + S_{5} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) & L_{5} \left(C_{5} C_{23} S_{1} - S_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right)\right) - L_{5x} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) + S_{1} \left(C_{2} L_{2x} + C_{23} \left(L_{3} + L_{4}\right) - L_{2} S_{2} - L_{3x} S_{23}\right)\\C_{4} C_{5} C_{6} C_{23} - C_{6} S_{5} S_{23} - C_{23} S_{4} S_{6} & - C_{4} C_{5} C_{23} S_{6} - C_{6} C_{23} S_{4} + S_{5} S_{6} S_{23} & C_{4} C_{23} S_{5} + C_{5} S_{23} & C_{2} L_{2} + C_{23} L_{3x} + L_{0} + L_{1} + L_{5} \left(C_{4} C_{23} S_{5} + C_{5} S_{23}\right) + L_{2x} S_{2} - L_{5x} \left(- C_{4} C_{5} C_{23} + S_{5} S_{23}\right) + S_{23} \left(L_{3} + L_{4}\right)\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>6. Rotation du poignet (Matrice 3×3 \(^0R_6\))</h3>
+        $$ ^0R_6 = \left[\begin{matrix}- C_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) + S_{6} \left(C_{1} C_{23} S_{5} + C_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\right) & C_{1} C_{5} C_{23} - S_{5} \left(C_{1} C_{4} S_{23} - S_{1} S_{4}\right)\\- C_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) & C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) + S_{6} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) & C_{5} C_{23} S_{1} - S_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right)\\C_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right) - C_{23} S_{4} S_{6} & - C_{6} C_{23} S_{4} - S_{6} \left(C_{4} C_{5} C_{23} - S_{5} S_{23}\right) & C_{4} C_{23} S_{5} + C_{5} S_{23}\end{matrix}\right] $$
+    </div>
+    
+    <div class="math-container">
+        <h3>7. Matrice Finale de l'effecteur \(^0T_E = ^0T_6 \times ^6T_E\)</h3>
+        <p><i>Note : La dernière colonne représente les équations finales de \(P_x, P_y, P_z\) de l'effecteur.</i></p>
+        $$ ^0T_E = \left[\begin{matrix}C_{1} C_{5} C_{23} + S_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) & - C_{1} C_{23} S_{5} S_{6} + C_{5} S_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) - C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & - C_{1} C_{6} C_{23} S_{5} + C_{5} C_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & C_{1} \left(C_{2} L_{2x} + C_{23} \left(L_{3} + L_{4}\right) - L_{2} S_{2} - L_{3x} S_{23}\right) - L_{5x} \left(C_{1} C_{23} S_{5} - C_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right)\right) + \left(L_{5} + L_{6}\right) \left(C_{1} C_{5} C_{23} + S_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right)\right)\\C_{5} C_{23} S_{1} + S_{5} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) & C_{5} S_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) - C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) - C_{23} S_{1} S_{5} S_{6} & C_{5} C_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) - C_{6} C_{23} S_{1} S_{5} + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) & - L_{5x} \left(C_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right) + C_{23} S_{1} S_{5}\right) + S_{1} \left(C_{2} L_{2x} + C_{23} \left(L_{3} + L_{4}\right) - L_{2} S_{2} - L_{3x} S_{23}\right) + \left(L_{5} + L_{6}\right) \left(C_{5} C_{23} S_{1} - S_{5} \left(C_{1} S_{4} + C_{4} S_{1} S_{23}\right)\right)\\C_{4} C_{23} S_{5} + C_{5} S_{23} & C_{4} C_{5} C_{23} S_{6} + C_{6} C_{23} S_{4} - S_{5} S_{6} S_{23} & C_{4} C_{5} C_{6} C_{23} - C_{6} S_{5} S_{23} - C_{23} S_{4} S_{6} & C_{2} L_{2} + C_{23} L_{3x} + L_{0} + L_{1} + L_{2x} S_{2} - L_{5x} \left(- C_{4} C_{5} C_{23} + S_{5} S_{23}\right) + S_{23} \left(L_{3} + L_{4}\right) + \left(L_{5} + L_{6}\right) \left(C_{4} C_{23} S_{5} + C_{5} S_{23}\right)\\0 & 0 & 0 & 1\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>8. Rotation (Matrice 3×3 de l'effecteur \(^0R_E\))</h3>
+        $$ ^0R_E = \left[\begin{matrix}C_{1} C_{5} C_{23} + S_{5} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) & - C_{1} C_{23} S_{5} S_{6} + C_{5} S_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) - C_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right) & - C_{1} C_{6} C_{23} S_{5} + C_{5} C_{6} \left(- C_{1} C_{4} S_{23} + S_{1} S_{4}\right) + S_{6} \left(C_{1} S_{4} S_{23} + C_{4} S_{1}\right)\\C_{5} C_{23} S_{1} + S_{5} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) & C_{5} S_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) - C_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right) - C_{23} S_{1} S_{5} S_{6} & C_{5} C_{6} \left(- C_{1} S_{4} - C_{4} S_{1} S_{23}\right) - C_{6} C_{23} S_{1} S_{5} + S_{6} \left(- C_{1} C_{4} + S_{1} S_{4} S_{23}\right)\\C_{4} C_{23} S_{5} + C_{5} S_{23} & C_{4} C_{5} C_{23} S_{6} + C_{6} C_{23} S_{4} - S_{5} S_{6} S_{23} & C_{4} C_{5} C_{6} C_{23} - C_{6} S_{5} S_{23} - C_{23} S_{4} S_{6}\end{matrix}\right] $$
+    </div>
+
+    <div class="math-container">
+        <h3>9. Position TCP (Vecteur 3×1 de l'effecteur \(^0P_E\))</h3>
+        
+    <p><b>Forme complète (avec toutes les longueurs \(L_0, L_1, L_{2x}, L_2, L_{3x}, L_3, L_4, L_{5x}, L_5, L_6\) issues de l'URDF) :</b></p>
+    $$ P_x = C_1\big[(L_3 + L_4) C_{23} - L_2 S_2 + L_{2x} C_2 - L_{3x} S_{23}\big] + (L_5 + L_6)\big[C_1 C_5 C_{23} - S_5(C_1 C_4 S_{23} - S_1 S_4)\big] - L_{5x}\big[C_1 S_5 C_{23} + C_5(C_1 C_4 S_{23} - S_1 S_4)\big] $$
+    <br>
+    $$ P_y = S_1\big[(L_3 + L_4) C_{23} - L_2 S_2 + L_{2x} C_2 - L_{3x} S_{23}\big] + (L_5 + L_6)\big[S_1 C_5 C_{23} - S_5(S_1 C_4 S_{23} + C_1 S_4)\big] - L_{5x}\big[S_1 S_5 C_{23} + C_5(S_1 C_4 S_{23} + C_1 S_4)\big] $$
+    <br>
+    $$ P_z = (L_0 + L_1) + L_2 C_2 + L_{2x} S_2 + (L_3 + L_4) S_{23} + L_{3x} C_{23} + (L_5 + L_6)\big[C_4 S_5 C_{23} + C_5 S_{23}\big] - L_{5x}\big[S_5 S_{23} - C_4 C_5 C_{23}\big] $$
+    
+    </div>
+</body>
+</html>

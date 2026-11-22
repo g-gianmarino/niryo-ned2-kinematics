@@ -18,3 +18,14 @@ Robótica Klebão/
 Documentation/Documentos Niryo/
 Documentation/Rapports/
 Documentation/Resources_Chocron/
+
+# Deprecated approximate models (NCN / NMR & old MGI based on them — kept locally only)
+Códigos_python/MGD/NCN/
+Códigos_python/MGD/NMR/
+Códigos_python/MGI/
+Códigos_python/gerar_html_multiplicacao_sympy.py
+Documentation/Visualização calculos/NCN/
+Documentation/Visualização calculos/NMR/
+
+# Avoid duplicate script copy inside HTML output folder
+Documentation/Visualização calculos/Solide_Articulaire/gerar_html_solide_articulaire.py

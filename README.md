@@ -1,49 +1,58 @@
-# 🤖 Niryo Ned 2 — 6-DOF Kinematic Modeling & Hardware Validation (MGD / MGI)
+# 🤖 Niryo Ned 2 — Exact 6-DOF Kinematic Modeling (MGD & MCD) & Hardware Validation
 
-> **🇬🇧 English** | [🇧🇷 Português abaixo](#-modelagem-cinemática-e-validação-experimental--niryo-ned-2-6-gdl)
+> **🇬🇧 English** | [🇧🇷 Português abaixo](#-modelagem-cinemática-exata-mgd--mcd-e-validação-experimental--niryo-ned-2)
 
-Complete analytical **Forward Kinematics (FK / MGD)** and closed-form **Inverse Kinematics (IK / MGI)** for the 6-DOF **Niryo Ned 2** collaborative robotic manipulator, developed using the **Modified Denavit-Hartenberg (DHM)** convention and experimentally validated on the physical robot via Python (`pyniryo2`).
+Exact analytical **Forward Kinematics (MGD — Modèle Géométrique Direct)** and **Differential Kinematics / Translational Jacobian (MCD — Modèle Cinématique Direct)** for the 6-DOF **Niryo Ned 2** collaborative robotic manipulator, derived directly from the official URDF geometry using the **Solid $\times$ Joint Transformation (*Transformation Solide $\times$ Transformation Articulaire*)** method and experimentally validated on the physical robot via Python (`pyniryo2`).
 
 ---
 
 ## ✨ Key Engineering Highlights
 
-* **Symbolic Forward Kinematics (CAS):** Automated derivation and trigonometric simplification of transformation matrices ${}^0T_E = {}^0T_1 \, {}^1T_2 \, {}^2T_3 \, {}^3T_4 \, {}^4T_5 \, {}^5T_6 \, {}^6T_E$ using **SymPy**, compiled to fast numerical routines via `lambdify` and exported to interactive **LaTeX / MathJax HTML** reports.
-* **Closed-Form Analytical Inverse Kinematics (Pieper's Decoupling):**
-  * Decouples the 6-DOF manipulator at the spherical wrist center ($O_4 = O_5 = O_6$) into a 3-DOF positioning carrier ($J_1, J_2, J_3$) and a 3-DOF spherical wrist ($J_4, J_5, J_6$).
-  * Accounts for the mechanical elbow offset ($L_{3x} = 32.5\text{ mm}$, $L_3 = 235.0\text{ mm}$) via effective link geometry $L_{3\text{eff}} = \sqrt{L_3^2 + L_{3x}^2}$.
-  * Computes all **8 analytical posture branches** (2 Shoulder $\times$ 2 Elbow $\times$ 2 Wrist Flip/Non-Flip), handles wrist singularities ($J_5 \in \{0, \pi\}$), filters against physical joint limits, and selects the minimum-displacement configuration in joint space.
-  * Cross-validated against Forward Kinematics with machine precision ($< 10^{-12}\text{ mm}$ error).
+* **Exact URDF Kinematic Chain (*Solide $\times$ Articulaire*):**
+  * Models the **true mechanical geometry** of the Niryo Ned 2 directly from [`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro), preserving all real physical offsets—including the shoulder offset ($L_{2x} = 12.0\text{ mm}$), elbow offset ($L_{3x} = 32.5\text{ mm}$), and **non-spherical wrist offset** ($L_{5x} = 9.25\text{ mm}$).
+  * Each link transformation is systematically decomposed as ${}^{i-1}T_i = {}^{i-1}T_i^{\text{Solide}} \cdot {}^{i-1}T_i^{\text{Articulaire}}(J_i)$, eliminating approximation errors introduced by simplified spherical-wrist DH models.
+* **Symbolic Forward Kinematics & Interactive GUI (MGD):**
+  * Automated symbolic matrix multiplication and trigonometric simplification via **SymPy**, exported to interactive **LaTeX / MathJax HTML** documents (elementary matrices, step-by-step products, ${}^0R_6$, ${}^0R_E$, and closed-form $P_x, P_y, P_z$).
+  * Desktop **Tkinter GUI (IHM)** for rapid evaluation of 3D TCP position $(X, Y, Z)$ and **Roll-Pitch-Yaw (RPY)** orientation from joint angles $(J_1 \dots J_6)$.
+* **Differential Kinematics — Symbolic Translational Jacobian (MCD):**
+  * Pure symbolic partial differentiation of the exact TCP position vector ${}^0P_E$ with respect to all 6 joints $(J_1 \dots J_6)$, yielding the $3 \times 6$ translational Jacobian submatrix $J_v(q)$ where $\dot{P}_E = J_v(q)\,\dot{q}$, exported as clean LaTeX/MathJax HTML documentation.
 * **Hardware-in-the-Loop Validation & Metrology:**
-  * Real-time communication with the physical **Niryo Ned 2** robot over TCP/IP (`pyniryo2`).
-  * Euclidean position error benchmarking comparing analytical predictions against onboard encoder/URDF telemetry.
-  * Statistical repeatability and precision analysis ($N = 30$ bidirectional cycles) with Gaussian probability density fitting (`scipy.stats`, `matplotlib`).
+  * Real-time validation on the physical **Niryo Ned 2** over TCP/IP (`pyniryo2`), comparing theoretical MGD **position (mm)** and **Roll-Pitch-Yaw orientation (deg/rad)** against live encoder telemetry and onboard URDF pose computation.
+  * Statistical joint repeatability analysis ($N = 30$ bidirectional cycles) with Gaussian normal distribution fitting (`scipy.stats`, `matplotlib`).
 
 ---
 
-## 📐 Modified Denavit-Hartenberg (DHM) Parameters
+## 📐 Exact Geometric & Kinematic Model (*Solide $\times$ Articulaire*)
 
-Following the Craig / Khalil Modified DH convention:
+### Physical Link Parameters (URDF — Niryo Ned 2)
+
+| Parameter | $L_0$ | $L_1$ | $L_{2x}$ | $L_2$ | $L_{3x}$ | $L_3$ | $L_4$ | $L_{5x}$ | $L_5$ | $L_6$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Value (mm)** | `101.3` | `65.0` | `12.0` | `221.0` | `32.5` | `65.0` | `170.0` | `9.25` | `19.7` | `113.5` |
+
+### Elementary Transformations: ${}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)$
+
+| Transformation | Fixed Solid Rotation | Fixed Solid Translation $(t_x, t_y, t_z)$ | Joint Rotation |
+| :---: | :---: | :---: | :---: |
+| ${}^0T_1$ | Identity | $(0,\; 0,\; L_0)$ | $R_Z(J_1)$ |
+| ${}^1T_2$ | $R_X(+\pi/2)$ | $(0,\; 0,\; L_1)$ | $R_Z(J_2)$ |
+| ${}^2T_3$ | $R_Z(+\pi/2)$ | $(L_{2x},\; L_2,\; 0)$ | $R_Z(J_3)$ |
+| ${}^3T_4$ | $R_X(+\pi/2)$ | $(L_{3x},\; -L_3,\; 0)$ | $R_Z(J_4)$ |
+| ${}^4T_5$ | $R_X(-\pi/2)$ | $(0,\; 0,\; L_4)$ | $R_Z(J_5)$ |
+| ${}^5T_6$ | $R_X(+\pi/2)$ | $(L_{5x},\; -L_5,\; 0)$ | $R_Z(J_6)$ |
+| ${}^6T_E$ | $R_Y(-\pi/2)\,R_X(\pi)$ | $(0,\; 0,\; L_6)$ | Fixed Tool Frame |
+
+### Differential Kinematics (MCD — Translational Jacobian)
 
 $$
-{}^{i-1}T_i = \begin{bmatrix}
-\cos\theta_i & -\sin\theta_i & 0 & a_i \\
-\sin\theta_i\cos\alpha_i & \cos\theta_i\cos\alpha_i & -\sin\alpha_i & -d_i\sin\alpha_i \\
-\sin\theta_i\sin\alpha_i & \cos\theta_i\sin\alpha_i & \cos\alpha_i & d_i\cos\alpha_i \\
-0 & 0 & 0 & 1
+\begin{bmatrix} \dot{P}_x \\ \dot{P}_y \\ \dot{P}_z \end{bmatrix} = J_v(q)\,\dot{q} =
+\begin{bmatrix}
+\frac{\partial P_x}{\partial J_1} & \frac{\partial P_x}{\partial J_2} & \frac{\partial P_x}{\partial J_3} & \frac{\partial P_x}{\partial J_4} & \frac{\partial P_x}{\partial J_5} & \frac{\partial P_x}{\partial J_6} \\[4pt]
+\frac{\partial P_y}{\partial J_1} & \frac{\partial P_y}{\partial J_2} & \frac{\partial P_y}{\partial J_3} & \frac{\partial P_y}{\partial J_4} & \frac{\partial P_y}{\partial J_5} & \frac{\partial P_y}{\partial J_6} \\[4pt]
+\frac{\partial P_z}{\partial J_1} & \frac{\partial P_z}{\partial J_2} & \frac{\partial P_z}{\partial J_3} & \frac{\partial P_z}{\partial J_4} & \frac{\partial P_z}{\partial J_5} & \frac{\partial P_z}{\partial J_6}
 \end{bmatrix}
+\begin{bmatrix} \dot{J}_1 \\ \dot{J}_2 \\ \dot{J}_3 \\ \dot{J}_4 \\ \dot{J}_5 \\ \dot{J}_6 \end{bmatrix}
 $$
-
-| Link ($i$) | $\alpha_i\text{ (rad)}$ | $a_i\text{ (mm)}$ | $d_i\text{ (mm)}$ | $\theta_i\text{ (rad)}$ | Joint Limits (deg) |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** ($0 \to 1$) | $0$ | $0$ | $L_0 = 166.3$ | $J_1$ | $[-168.96^\circ, +168.96^\circ]$ |
-| **2** ($1 \to 2$) | $+\pi/2$ | $0$ | $0$ | $J_2 + \pi/2$ | $[-104.85^\circ, +34.95^\circ]$ |
-| **3** ($2 \to 3$) | $0$ | $L_2 = 221.0$ | $0$ | $J_3$ | $[-76.78^\circ, +87.00^\circ]$ |
-| **4** ($3 \to 4$) | $+\pi/2$ | $L_{3x} = 32.5$ | $L_3 = 235.0$ | $J_4$ | $[-119.70^\circ, +119.70^\circ]$ |
-| **5** ($4 \to 5$) | $-\pi/2$ | $0$ | $0$ | $J_5$ | $[-109.95^\circ, +110.12^\circ]$ |
-| **6** ($5 \to 6$) | $+\pi/2$ | $0$ | $0$ | $J_6 + \pi/2$ | $[-144.96^\circ, +144.96^\circ]$ |
-
-With tool transformation matrix ${}^6T_E$ incorporating the wrist-to-TCP offset $L_6 = 145.0\text{ mm}$.
 
 ---
 
@@ -51,21 +60,24 @@ With tool transformation matrix ${}^6T_E$ incorporating the wrist-to-TCP offset 
 
 ```text
 ├── Códigos_python/
-│   ├── MGD/                                      # Forward Kinematics (Modèle Géométrique Direct)
-│   │   ├── Calculo_6TE_pronta.py                 # Symbolic & numerical FK calculation (SymPy)
-│   │   ├── Comparacao_posicoes.py                # Multi-pose FK validation on the physical robot
-│   │   └── Posicao_Unica.py                      # Single-pose hardware validation script
-│   ├── MGI/                                      # Inverse Kinematics (Modèle Géométrique Inverse)
-│   │   ├── MGI_Niryo_Ned2.py                     # Complete analytical 6-DOF IK solver + unit tests
-│   │   ├── Calcular_MGI_pelo_XYZ.py              # Interactive Cartesian (X,Y,Z,R,P,Y) -> Joint solver
-│   │   └── Teste_MGI_Robo_Fisico.py              # Hardware-in-the-loop IK validation on Niryo Ned 2
-│   ├── gerar_html_multiplicacao_sympy.py         # Generates LaTeX/MathJax HTML symbolic derivations
-│   └── teste_precisao_juntas.py                  # Statistical repeatability & Gaussian analysis
+│   ├── MGD/
+│   │   └── Solided_Articulaire/                  # Exact URDF Forward Kinematics (Solide × Articulaire)
+│   │       ├── Calcule_Solide_x_Articulaire.py   # Symbolic FK + Interactive Tkinter GUI (XYZ + RPY)
+│   │       └── Comparacao_posicoes_Solide_Articulaire.py  # Physical Niryo Ned 2 validation (Position & RPY)
+│   ├── MCD/                                      # Differential Kinematics (Modèle Cinématique Direct)
+│   │   ├── Derivation_PxPyPz.py                  # Pure symbolic partial derivatives (dP/dJi) via SymPy
+│   │   └── gerar_html_derivadas.py               # Generates MathJax HTML report for Jacobian Jv(q)
+│   ├── gerar_html_solide_articulaire.py          # Generates all 4 MathJax HTML symbolic MGD reports
+│   └── teste_precisao_juntas.py                  # Statistical joint repeatability & Gaussian analysis
 ├── Documentation/
-│   └── Visualização calculos/                    # Interactive MathJax HTML symbolic matrix outputs
-│       ├── equations_mgd.html                    # Closed-form Rotation (3x3) & TCP Position equations
-│       ├── multiplicacao_passo_a_passo.html      # Step-by-step symbolic matrix multiplication
-│       └── multiplicacao_T6E_comparacao.html     # End-effector transformation comparison
+│   └── Visualização calculos/
+│       ├── Solide_Articulaire/                   # Interactive MathJax HTML outputs for exact MGD
+│       │   ├── matrices_elementaires_solide_articulaire.html
+│       │   ├── multiplicacao_passo_a_passo_solide_articulaire.html
+│       │   ├── matrice_0R6_solide_articulaire.html
+│       │   └── equations_mgd_solide_articulaire.html
+│       └── MCD/                                  # Interactive MathJax HTML output for Jacobian Jv(q)
+│           └── derivadas_cinematique_PxPyPz.html
 ├── niryo_ned2.urdf.xacro                         # Official URDF/Xacro kinematic model reference
 └── requirements.txt                              # Python dependencies
 ```
@@ -79,41 +91,42 @@ With tool transformation matrix ${}^6T_E$ incorporating the wrist-to-TCP offset 
 pip install -r requirements.txt
 ```
 
-### 2. Run Analytical IK Validation (Offline Simulation)
-Verifies all 8 analytical IK branches and singularity handling against the FK model:
+### 2. Launch the Interactive Forward Kinematics GUI (MGD — XYZ & RPY)
 ```bash
-python "Códigos_python/MGI/MGI_Niryo_Ned2.py"
+python "Códigos_python/MGD/Solided_Articulaire/Calcule_Solide_x_Articulaire.py"
 ```
 
-### 3. Compute Joint Angles for Any Target Pose $(X, Y, Z, \text{Roll}, \text{Pitch}, \text{Yaw})$
+### 3. Compute Symbolic Translational Jacobian Derivatives (MCD)
 ```bash
-python "Códigos_python/MGI/Calcular_MGI_pelo_XYZ.py"
+python "Códigos_python/MCD/Derivation_PxPyPz.py"
 ```
 
-### 4. Generate Symbolic LaTeX/MathJax Equations
+### 4. Regenerate MathJax HTML Mathematical Reports
 ```bash
-python "Códigos_python/gerar_html_multiplicacao_sympy.py"
+python "Códigos_python/gerar_html_solide_articulaire.py"
+python "Códigos_python/MCD/gerar_html_derivadas.py"
 ```
 
 ---
 ---
 
-# 🇧🇷 Modelagem Cinemática e Validação Experimental — Niryo Ned 2 (6 GDL)
+# 🇧🇷 Modelagem Cinemática Exata (MGD & MCD) e Validação Experimental — Niryo Ned 2
 
-Desenvolvimento completo da **Cinemática Direta (MGD)** e **Cinemática Inversa Analítica (MGI)** para o manipulador robótico colaborativo de 6 graus de liberdade **Niryo Ned 2**, utilizando a convenção de **Denavit-Hartenberg Modificada (DHM)** e validação experimental no robô físico em Python (`pyniryo2`).
+Modelagem analítica exata da **Cinemática Direta (MGD)** e da **Cinemática Diferencial / Jacobiana de Translação (MCD)** para o braço robótico colaborativo de 6 graus de liberdade **Niryo Ned 2**, derivada diretamente da geometria real do URDF oficial pelo método **Transformação Sólida $\times$ Transformação Articular (*Solide $\times$ Articulaire*)** e validada experimentalmente no robô físico via Python (`pyniryo2`).
 
 ## ✨ Destaques Técnicos do Projeto
 
-* **Cinemática Direta Simbólica (MGD):** Dedução algébrica automatizada com `SymPy`, simplificação trigonométrica da matriz homogênea ${}^0T_E$, compilação numérica rápida via `lambdify` e exportação automática das equações para **HTML interativo com LaTeX / MathJax**.
-* **Cinemática Inversa Analítica Fechada (MGI — Desacoplamento de Pieper):**
-  * Desacoplamento cinemático entre o posicionador regional ($J_1, J_2, J_3$) e o punho esférico ($J_4, J_5, J_6$).
-  * Tratamento exato do deslocamento geométrico do cotovelo ($L_{3x} = 32,5\text{ mm}$ e $L_3 = 235,0\text{ mm}$).
-  * Cálculo das **8 soluções analíticas possíveis** (Ombro Frente/Trás, Cotovelo Cima/Baixo, Punho Flip/Non-Flip), tratamento de singularidade de punho ($J_5 = 0$ ou $\pi$), filtragem pelos limites mecânicos reais das juntas e seleção automática da configuração de menor deslocamento angular.
-  * Validação cruzada MGI $\leftrightarrow$ MGD com erro numérico inferior a $10^{-12}\text{ mm}$.
+* **Modelo Cinemático Fiel ao URDF Real (*Solide $\times$ Articulaire*):**
+  * Reproduz com exatidão a geometria real do Niryo Ned 2 ([`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro)), incluindo todos os deslocamentos mecânicos reais: ombro ($L_{2x} = 12{,}0\text{ mm}$), cotovelo ($L_{3x} = 32{,}5\text{ mm}$) e **punho não-esférico** ($L_{5x} = 9{,}25\text{ mm}$).
+  * Elimina as aproximações geométricas de modelos simplificados ao decompor cada junta em ${}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)$.
+* **Cinemática Direta Simbólica e Interface Gráfica (MGD):**
+  * Multiplicação simbólica e simplificação trigonométrica automatizada via **SymPy**, com geração de relatórios interativos em **HTML + LaTeX / MathJax**.
+  * Interface gráfica interativa (**Tkinter IHM**) para cálculo instantâneo de posição $(X, Y, Z)$ e orientação **Roll-Pitch-Yaw (RPY)** a partir de $(J_1 \dots J_6)$.
+* **Cinemática Diferencial — Jacobiana de Translação Simbólica (MCD):**
+  * Cálculo simbólico puro das derivadas parciais de $P_x, P_y, P_z$ em relação a cada junta $J_1 \dots J_6$, formando a submatriz Jacobiana de translação $J_v(q)$ ($3 \times 6$) que relaciona velocidades articulares e velocidade linear do efetuador ($\dot{P}_E = J_v(q)\,\dot{q}$).
 * **Validação no Robô Físico e Metrologia:**
-  * Controle e leitura de encoders em tempo real via `pyniryo2` (TCP/IP).
-  * Comparação entre pose teórica calculada pelo modelo e telemetria real do robô (erro euclidiano tridimensional).
-  * Ensaio estatístico de repetibilidade e precisão articular ($N = 30$ ciclos) com ajuste de distribuição normal gaussiana (`scipy.stats` e `matplotlib`).
+  * Validação *Hardware-in-the-Loop* via `pyniryo2` comparando posição (mm) e orientação RPY (graus/rad) calculadas pelo modelo com a telemetria real dos encoders do Niryo Ned 2.
+  * Ensaio estatístico de repetibilidade articular ($N = 30$ ciclos) com ajuste de curva Gaussiana (`scipy.stats` e `matplotlib`).
 
 ---
 
