@@ -2,45 +2,49 @@
 
 > **🇬🇧 English** | [🇧🇷 Português abaixo](#-modelagem-cinemática-exata-mgd--mcd-e-validação-experimental--niryo-ned-2)
 
-Exact analytical **Forward Kinematics (MGD — Modèle Géométrique Direct)** and **Differential Kinematics / Translational Jacobian (MCD — Modèle Cinématique Direct)** for the 6-DOF **Niryo Ned 2** collaborative robotic manipulator, derived directly from the official URDF geometry using the **Solid $\times$ Joint Transformation (*Transformation Solide $\times$ Transformation Articulaire*)** method and experimentally validated on the physical robot via Python (`pyniryo2`).
+Exact analytical **Forward Kinematics (MGD — Modèle Géométrique Direct)** and **Differential Kinematics / Translational Jacobian (MCD — Modèle Cinématique Direct)** for the 6-DOF **Niryo Ned 2** collaborative robotic manipulator, derived directly from the official URDF geometry using the **Solid × Joint Transformation (*Transformation Solide × Transformation Articulaire*)** method and experimentally validated on the physical robot via Python (`pyniryo2`).
 
 ---
 
 ## ✨ Key Engineering Highlights
 
-* **Exact URDF Kinematic Chain (*Solide $\times$ Articulaire*):**
-  * Models the **true mechanical geometry** of the Niryo Ned 2 directly from [`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro), preserving all real physical offsets—including the shoulder offset ($L_{2x} = 12.0\text{ mm}$), elbow offset ($L_{3x} = 32.5\text{ mm}$), and **non-spherical wrist offset** ($L_{5x} = 9.25\text{ mm}$).
-  * Each link transformation is systematically decomposed as ${}^{i-1}T_i = {}^{i-1}T_i^{\text{Solide}} \cdot {}^{i-1}T_i^{\text{Articulaire}}(J_i)$, eliminating approximation errors introduced by simplified spherical-wrist DH models.
+* **Exact URDF Kinematic Chain (*Solide × Articulaire*):**
+  * Models the **true mechanical geometry** of the Niryo Ned 2 directly from [`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro), preserving all real physical offsets — including the shoulder offset ($`L_{2x} = 12.0\text{ mm}`$), elbow offset ($`L_{3x} = 32.5\text{ mm}`$), and **non-spherical wrist offset** ($`L_{5x} = 9.25\text{ mm}`$).
+  * Each link transformation is systematically decomposed as $`{}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)`$, eliminating approximation errors introduced by simplified spherical-wrist DH models.
 * **Symbolic Forward Kinematics & Interactive GUI (MGD):**
-  * Automated symbolic matrix multiplication and trigonometric simplification via **SymPy**, exported to interactive **LaTeX / MathJax HTML** documents (elementary matrices, step-by-step products, ${}^0R_6$, ${}^0R_E$, and closed-form $P_x, P_y, P_z$).
-  * Desktop **Tkinter GUI (IHM)** for rapid evaluation of 3D TCP position $(X, Y, Z)$ and **Roll-Pitch-Yaw (RPY)** orientation from joint angles $(J_1 \dots J_6)$.
+  * Automated symbolic matrix multiplication and trigonometric simplification via **SymPy**, exported to interactive **LaTeX / MathJax HTML** documents (elementary matrices, step-by-step products, $`{}^0R_6`$, $`{}^0R_E`$, and closed-form $`P_x, P_y, P_z`$).
+  * Desktop **Tkinter GUI (IHM)** for rapid evaluation of 3D TCP position (X, Y, Z) and **Roll-Pitch-Yaw (RPY)** orientation from joint angles (J1 … J6).
 * **Differential Kinematics — Symbolic Translational Jacobian (MCD):**
-  * Pure symbolic partial differentiation of the exact TCP position vector ${}^0P_E$ with respect to all 6 joints $(J_1 \dots J_6)$, yielding the $3 \times 6$ translational Jacobian submatrix $J_v(q)$ where $\dot{P}_E = J_v(q)\,\dot{q}$, exported as clean LaTeX/MathJax HTML documentation.
+  * Pure symbolic partial differentiation of the exact TCP position vector $`{}^0P_E`$ with respect to all 6 joints (J1 … J6), yielding the 3 × 6 translational Jacobian submatrix $`J_v(q)`$ where $`\dot{P}_E = J_v(q)\,\dot{q}`$, exported as clean LaTeX/MathJax HTML documentation.
 * **Hardware-in-the-Loop Validation & Metrology:**
   * Real-time validation on the physical **Niryo Ned 2** over TCP/IP (`pyniryo2`), comparing theoretical MGD **position (mm)** and **Roll-Pitch-Yaw orientation (deg/rad)** against live encoder telemetry and onboard URDF pose computation.
-  * Statistical joint repeatability analysis ($N = 30$ bidirectional cycles) with Gaussian normal distribution fitting (`scipy.stats`, `matplotlib`).
+  * Statistical joint repeatability analysis (N = 30 bidirectional cycles) with Gaussian normal distribution fitting (`scipy.stats`, `matplotlib`).
 
 ---
 
-## 📐 Exact Geometric & Kinematic Model (*Solide $\times$ Articulaire*)
+## 📐 Exact Geometric & Kinematic Model (*Solide × Articulaire*)
 
 ### Physical Link Parameters (URDF — Niryo Ned 2)
 
-| Parameter | $L_0$ | $L_1$ | $L_{2x}$ | $L_2$ | $L_{3x}$ | $L_3$ | $L_4$ | $L_{5x}$ | $L_5$ | $L_6$ |
+| Parameter | $`L_0`$ | $`L_1`$ | $`L_{2x}`$ | $`L_2`$ | $`L_{3x}`$ | $`L_3`$ | $`L_4`$ | $`L_{5x}`$ | $`L_5`$ | $`L_6`$ |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Value (mm)** | `101.3` | `65.0` | `12.0` | `221.0` | `32.5` | `65.0` | `170.0` | `9.25` | `19.7` | `113.5` |
 
-### Elementary Transformations: ${}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)$
+### Elementary Transformations (Solid × Joint)
 
-| Transformation | Fixed Solid Rotation | Fixed Solid Translation $(t_x, t_y, t_z)$ | Joint Rotation |
+$$
+{}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)
+$$
+
+| Transformation | Fixed Solid Rotation | Fixed Solid Translation $`(t_x, t_y, t_z)`$ | Joint Rotation |
 | :---: | :---: | :---: | :---: |
-| ${}^0T_1$ | Identity | $(0,\; 0,\; L_0)$ | $R_Z(J_1)$ |
-| ${}^1T_2$ | $R_X(+\pi/2)$ | $(0,\; 0,\; L_1)$ | $R_Z(J_2)$ |
-| ${}^2T_3$ | $R_Z(+\pi/2)$ | $(L_{2x},\; L_2,\; 0)$ | $R_Z(J_3)$ |
-| ${}^3T_4$ | $R_X(+\pi/2)$ | $(L_{3x},\; -L_3,\; 0)$ | $R_Z(J_4)$ |
-| ${}^4T_5$ | $R_X(-\pi/2)$ | $(0,\; 0,\; L_4)$ | $R_Z(J_5)$ |
-| ${}^5T_6$ | $R_X(+\pi/2)$ | $(L_{5x},\; -L_5,\; 0)$ | $R_Z(J_6)$ |
-| ${}^6T_E$ | $R_Y(-\pi/2)\,R_X(\pi)$ | $(0,\; 0,\; L_6)$ | Fixed Tool Frame |
+| $`{}^0T_1`$ | Identity | $`(0,\; 0,\; L_0)`$ | $`R_Z(J_1)`$ |
+| $`{}^1T_2`$ | $`R_X(+\pi/2)`$ | $`(0,\; 0,\; L_1)`$ | $`R_Z(J_2)`$ |
+| $`{}^2T_3`$ | $`R_Z(+\pi/2)`$ | $`(L_{2x},\; L_2,\; 0)`$ | $`R_Z(J_3)`$ |
+| $`{}^3T_4`$ | $`R_X(+\pi/2)`$ | $`(L_{3x},\; -L_3,\; 0)`$ | $`R_Z(J_4)`$ |
+| $`{}^4T_5`$ | $`R_X(-\pi/2)`$ | $`(0,\; 0,\; L_4)`$ | $`R_Z(J_5)`$ |
+| $`{}^5T_6`$ | $`R_X(+\pi/2)`$ | $`(L_{5x},\; -L_5,\; 0)`$ | $`R_Z(J_6)`$ |
+| $`{}^6T_E`$ | $`R_Y(-\pi/2)\,R_X(\pi)`$ | $`(0,\; 0,\; L_6)`$ | Fixed Tool Frame |
 
 ### Differential Kinematics (MCD — Translational Jacobian)
 
@@ -112,21 +116,21 @@ python "Códigos_python/MCD/gerar_html_derivadas.py"
 
 # 🇧🇷 Modelagem Cinemática Exata (MGD & MCD) e Validação Experimental — Niryo Ned 2
 
-Modelagem analítica exata da **Cinemática Direta (MGD)** e da **Cinemática Diferencial / Jacobiana de Translação (MCD)** para o braço robótico colaborativo de 6 graus de liberdade **Niryo Ned 2**, derivada diretamente da geometria real do URDF oficial pelo método **Transformação Sólida $\times$ Transformação Articular (*Solide $\times$ Articulaire*)** e validada experimentalmente no robô físico via Python (`pyniryo2`).
+Modelagem analítica exata da **Cinemática Direta (MGD)** e da **Cinemática Diferencial / Jacobiana de Translação (MCD)** para o braço robótico colaborativo de 6 graus de liberdade **Niryo Ned 2**, derivada diretamente da geometria real do URDF oficial pelo método **Transformação Sólida × Transformação Articular (*Solide × Articulaire*)** e validada experimentalmente no robô físico via Python (`pyniryo2`).
 
 ## ✨ Destaques Técnicos do Projeto
 
-* **Modelo Cinemático Fiel ao URDF Real (*Solide $\times$ Articulaire*):**
-  * Reproduz com exatidão a geometria real do Niryo Ned 2 ([`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro)), incluindo todos os deslocamentos mecânicos reais: ombro ($L_{2x} = 12{,}0\text{ mm}$), cotovelo ($L_{3x} = 32{,}5\text{ mm}$) e **punho não-esférico** ($L_{5x} = 9{,}25\text{ mm}$).
-  * Elimina as aproximações geométricas de modelos simplificados ao decompor cada junta em ${}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)$.
+* **Modelo Cinemático Fiel ao URDF Real (*Solide × Articulaire*):**
+  * Reproduz com exatidão a geometria real do Niryo Ned 2 ([`niryo_ned2.urdf.xacro`](niryo_ned2.urdf.xacro)), incluindo todos os deslocamentos mecânicos reais: ombro ($`L_{2x} = 12{,}0\text{ mm}`$), cotovelo ($`L_{3x} = 32{,}5\text{ mm}`$) e **punho não-esférico** ($`L_{5x} = 9{,}25\text{ mm}`$).
+  * Elimina as aproximações geométricas de modelos simplificados ao decompor cada junta em $`{}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)`$.
 * **Cinemática Direta Simbólica e Interface Gráfica (MGD):**
   * Multiplicação simbólica e simplificação trigonométrica automatizada via **SymPy**, com geração de relatórios interativos em **HTML + LaTeX / MathJax**.
-  * Interface gráfica interativa (**Tkinter IHM**) para cálculo instantâneo de posição $(X, Y, Z)$ e orientação **Roll-Pitch-Yaw (RPY)** a partir de $(J_1 \dots J_6)$.
+  * Interface gráfica interativa (**Tkinter IHM**) para cálculo instantâneo de posição (X, Y, Z) e orientação **Roll-Pitch-Yaw (RPY)** a partir de (J1 … J6).
 * **Cinemática Diferencial — Jacobiana de Translação Simbólica (MCD):**
-  * Cálculo simbólico puro das derivadas parciais de $P_x, P_y, P_z$ em relação a cada junta $J_1 \dots J_6$, formando a submatriz Jacobiana de translação $J_v(q)$ ($3 \times 6$) que relaciona velocidades articulares e velocidade linear do efetuador ($\dot{P}_E = J_v(q)\,\dot{q}$).
+  * Cálculo simbólico puro das derivadas parciais de $`P_x, P_y, P_z`$ em relação a cada junta (J1 … J6), formando a submatriz Jacobiana de translação $`J_v(q)`$ (3 × 6) que relaciona velocidades articulares e velocidade linear do efetuador ($`\dot{P}_E = J_v(q)\,\dot{q}`$).
 * **Validação no Robô Físico e Metrologia:**
   * Validação *Hardware-in-the-Loop* via `pyniryo2` comparando posição (mm) e orientação RPY (graus/rad) calculadas pelo modelo com a telemetria real dos encoders do Niryo Ned 2.
-  * Ensaio estatístico de repetibilidade articular ($N = 30$ ciclos) com ajuste de curva Gaussiana (`scipy.stats` e `matplotlib`).
+  * Ensaio estatístico de repetibilidade articular (N = 30 ciclos) com ajuste de curva Gaussiana (`scipy.stats` e `matplotlib`).
 
 ---
 
