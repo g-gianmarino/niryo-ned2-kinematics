@@ -1,4 +1,4 @@
-# %% [1] MODÈLE ALGÉBRIQUE DU MGD (Base identique à Calcule_Solide_x_Articulaire.py)
+# %% [1] MODÈLE ALGÉBRIQUE DU MGD (Base identique à Calcul_Solide_x_Articulaire.py)
 import itertools
 import math
 import numpy as np
@@ -102,7 +102,7 @@ def calculer_pose_mgd(angles_deg):
     r21, r22 = float(r_mat[1, 0]), float(r_mat[1, 1])
     r31, r32, r33 = float(r_mat[2, 0]), float(r_mat[2, 1]), float(r_mat[2, 2])
 
-    # Calcul des angles Roll-Pitch-Yaw (identique à Calcule_Solide_x_Articulaire.py)
+    # Calcul des angles Roll-Pitch-Yaw (identique à Calcul_Solide_x_Articulaire.py)
     if r11 == 0 and r21 == 0:
         beta_rad  = math.pi / 2
         alpha_rad = 0.0

@@ -231,13 +231,10 @@ def generer_html():
 
 
 if __name__ == "__main__":
-    dossiers = glob.glob(r"D:\NIRYO\Documentation\*calculos*")
-    if dossiers:
-        dossier_visu = os.path.join(dossiers[0], "MCD")
-        os.makedirs(dossier_visu, exist_ok=True)
-        out_html = os.path.join(dossier_visu, "derivees_cinematique_PxPyPz.html")
-        with open(out_html, "w", encoding="utf-8") as f:
-            f.write(generer_html())
-        print("Fichier HTML généré avec succès :", out_html)
-    else:
-        print("Erreur : dossier 'Visualizaçao calculos' introuvable dans D:\\NIRYO\\Documentation")
+    racine_projet = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    dossier_visu = os.path.join(racine_projet, "Documentation", "Visualisation_Calculs", "MCD")
+    os.makedirs(dossier_visu, exist_ok=True)
+    out_html = os.path.join(dossier_visu, "derivees_cinematique_PxPyPz.html")
+    with open(out_html, "w", encoding="utf-8") as f:
+        f.write(generer_html())
+    print("Fichier HTML généré avec succès :", out_html)

@@ -21,12 +21,12 @@ Documentation/Resources_Chocron/
 Recapitulatif_Validation_Rapport.md
 
 # Deprecated approximate models (NCN / NMR — kept locally only)
-Códigos_python/MGD/NCN/
-Códigos_python/MGD/NMR/
-Códigos_python/HTML/Generer_HTML_Multiplication_SymPy.py
-Documentation/Visualização calculos/NCN/
-Documentation/Visualização calculos/NMR/
+Codes_Python/MGD/NCN/
+Codes_Python/MGD/NMR/
+Codes_Python/HTML/Generer_HTML_Multiplication_SymPy.py
+Documentation/Visualisation_Calculs/NCN/
+Documentation/Visualisation_Calculs/NMR/
 
 # Avoid duplicate script copy inside HTML output folder & local CSV scratch exports
-Documentation/Visualização calculos/Solide_Articulaire/Generer_HTML_Solide_Articulaire.py
-Códigos_python/MGI/Exports_CSV/
+Documentation/Visualisation_Calculs/Solide_Articulaire/Generer_HTML_Solide_Articulaire.py
+Codes_Python/MGI/Exports_CSV/

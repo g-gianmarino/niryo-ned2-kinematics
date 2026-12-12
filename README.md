@@ -17,7 +17,7 @@ Complete analytical modeling, low-level ROS velocity trajectory control, and har
   * **50 Hz Experimental Validation & LOESS Differentiation:** Captures native `/joint_states` at 50 Hz, computes zero-phase local quadratic regression (**LOESS**) derivatives $`\dot{q}(t)`$, and validates analytical Jacobian TCP velocity $`\|\mathbf{v}^J\|`$ against real Niryo telemetry $`\|\mathbf{v}^{\text{Niryo}}\|`$ with automated CSV logs and plots.
 * **3D Cartesian Motion & Continuous Trajectories (MGI):**
   * Interactive Cartesian positioning (`Aller_XYZ_Angles_Reels.py`) with automatic reachable RPY orientation search and real encoder readback.
-  * Continuous 3D **circular and elliptical trajectory generator** (`Circle_XYZ.py`) in horizontal (XY), vertical (YZ/XZ), or arbitrary tilted 3D planes with automatic gripper alignment and 50 Hz encoder logging.
+  * Continuous 3D **circular and elliptical trajectory generator** (`Trajectoire_Cercle_XYZ.py`) in horizontal (XY), vertical (YZ/XZ), or arbitrary tilted 3D planes with automatic gripper alignment and 50 Hz encoder logging.
 * **Hardware Metrology & Worst-Case Cartesian Repeatability:**
   * Statistical joint precision & repeatability benchmarking ($`N = 30`$ bidirectional cycles) with Gaussian PDF fitting (`scipy.stats`).
   * Full worst-case **Cartesian error propagation** across all $`2^6 = 64`$ joint-error sign combinations (`Etude_Repetabilite_Cartesienne.py`), plotting the XY dispersion circle and 3D error cloud.
@@ -28,7 +28,7 @@ Complete analytical modeling, low-level ROS velocity trajectory control, and har
 
 To enforce exact joint velocities in rad/s (which standard `move_joints()` overrides via MoveIt!), the control pipeline streams time-parameterized trapezoidal trajectories directly to `ros_control` via `roslibpy` and validates the analytical Jacobian against 50 Hz `/joint_states` feedback:
 
-![Low-Level ROS Kinematic Control Architecture — Niryo Ned 2](Documentation/Visualiza%C3%A7%C3%A3o%20calculos/MCD/Schema_Commande_Cinematique_Ned2.png)
+![Low-Level ROS Kinematic Control Architecture — Niryo Ned 2](Documentation/Visualisation_Calculs/MCD/Schema_Commande_Cinematique_Ned2.png)
 
 ---
 
@@ -74,25 +74,25 @@ $$
 ## 📂 Repository Structure
 
 ```text
-├── Códigos_python/
+├── Codes_Python/
 │   ├── MGD/
-│   │   └── Solided_Articulaire/                  # Exact URDF Forward Kinematics (Solide × Articulaire)
-│   │       ├── Calcule_Solide_x_Articulaire.py   # Symbolic FK + Interactive Tkinter GUI (XYZ & RPY)
-│   │       ├── Aller_min_max_Joints.py           # Physical joint-limit sweep & FK pose validation
+│   │   └── Solide_Articulaire/                   # Exact URDF Forward Kinematics (Solide × Articulaire)
+│   │       ├── Calcul_Solide_x_Articulaire.py    # Symbolic FK + Interactive Tkinter GUI (XYZ & RPY)
+│   │       ├── Aller_Min_Max_Articulations.py    # Physical joint-limit sweep & FK pose validation
 │   │       └── Etude_Repetabilite_Cartesienne.py # Worst-case Cartesian repeatability (2^6 = 64 cases)
 │   ├── MCD/                                      # Differential Kinematics (Modèle Cinématique Direct)
-│   │   ├── Calcule_MCD_0JE_IHM.py                # Full 6x6 Jacobian 0_J_E(q) + Interactive Tkinter GUI
+│   │   ├── Calcul_MCD_0JE_IHM.py                 # Full 6x6 Jacobian 0_J_E(q) + Interactive Tkinter GUI
 │   │   ├── Cinematique_Directe.py                # Low-level roslibpy trapezoidal control & 50 Hz validation
 │   │   ├── Derivation_PxPyPz.py                  # Pure symbolic partial derivatives (dP/dJi) via SymPy
-│   │   └── Générer_Dériver_HTML.py               # Generates MathJax HTML report for Jacobian Jv(q)
+│   │   └── Generer_HTML_Derivees.py              # Generates MathJax HTML report for Jacobian Jv(q)
 │   ├── MGI/                                      # Cartesian Positioning & 3D Trajectories (Real Robot)
 │   │   ├── Aller_XYZ_Angles_Reels.py             # Interactive XYZ command with auto reachable RPY search
-│   │   └── Circle_XYZ.py                         # Continuous 3D circular/elliptical trajectories + 50 Hz CSV
+│   │   └── Trajectoire_Cercle_XYZ.py             # Continuous 3D circular/elliptical trajectories + 50 Hz CSV
 │   ├── HTML/
 │   │   └── Generer_HTML_Solide_Articulaire.py    # Generates all 4 MathJax HTML symbolic MGD reports
 │   └── Test_Precision_Articulations.py           # Statistical joint repeatability & Gaussian analysis
 ├── Documentation/
-│   └── Visualização calculos/
+│   └── Visualisation_Calculs/
 │       ├── Solide_Articulaire/                   # Interactive MathJax HTML outputs for exact MGD
 │       │   ├── matrices_elementaires_solide_articulaire.html
 │       │   ├── multiplication_etape_par_etape_solide_articulaire.html
@@ -117,28 +117,28 @@ pip install -r requirements.txt
 
 ### 2. Interactive Forward Kinematics GUI (MGD — XYZ & RPY)
 ```bash
-python "Códigos_python/MGD/Solided_Articulaire/Calcule_Solide_x_Articulaire.py"
+python Codes_Python/MGD/Solide_Articulaire/Calcul_Solide_x_Articulaire.py
 ```
 
 ### 3. Interactive Full 6 × 6 Jacobian GUI (MCD — Angular & Linear Velocity)
 ```bash
-python "Códigos_python/MCD/Calcule_MCD_0JE_IHM.py"
+python Codes_Python/MCD/Calcul_MCD_0JE_IHM.py
 ```
 
 ### 4. Worst-Case Cartesian Repeatability Analysis (2⁶ = 64 Combinations)
 ```bash
-python "Códigos_python/MGD/Solided_Articulaire/Etude_Repetabilite_Cartesienne.py"
+python Codes_Python/MGD/Solide_Articulaire/Etude_Repetabilite_Cartesienne.py
 ```
 
 ### 5. Low-Level ROS Velocity Control & 50 Hz Validation (Physical Robot)
 ```bash
-python "Códigos_python/MCD/Cinematique_Directe.py"
+python Codes_Python/MCD/Cinematique_Directe.py
 ```
 
 ### 6. Regenerate Symbolic MathJax HTML Reports
 ```bash
-python "Códigos_python/HTML/Generer_HTML_Solide_Articulaire.py"
-python "Códigos_python/MCD/Générer_Dériver_HTML.py"
+python Codes_Python/HTML/Generer_HTML_Solide_Articulaire.py
+python Codes_Python/MCD/Generer_HTML_Derivees.py
 ```
 
 ---
@@ -159,7 +159,7 @@ Modelagem analítica completa, controle de velocidade em baixo nível via ROS e 
   * **Validação Experimental a 50 Hz com Derivação LOESS:** lê os encoders reais em `/joint_states` a 50 Hz, aplica regressão quadrática local sem atraso de fase (**LOESS**) para obter $`\dot{q}(t)`$ e valida a velocidade prevista pela Jacobiana ($`\|\mathbf{v}^J\|`$) contra a medição real do robô ($`\|\mathbf{v}^{\text{Niryo}}\|`$), exportando tabelas CSV e gráficos comparativos.
 * **Posicionamento Cartesiano e Trajetórias Contínuas 3D (MGI):**
   * Comando interativo por coordenadas (X, Y, Z) com busca automática de orientação RPY atingível (`Aller_XYZ_Angles_Reels.py`).
-  * Execução contínua de **trajetórias circulares e elípticas em qualquer plano 3D** (XY, YZ, XZ ou inclinado) com adaptação automática da pinça e registro dos encoders a 50 Hz em CSV (`Circle_XYZ.py`).
+  * Execução contínua de **trajetórias circulares e elípticas em qualquer plano 3D** (XY, YZ, XZ ou inclinado) com adaptação automática da pinça e registro dos encoders a 50 Hz em CSV (`Trajectoire_Cercle_XYZ.py`).
 * **Metrologia e Repetibilidade Cartesiana (Pior Caso):**
   * Ensaio estatístico de precisão e repetibilidade articular ($`N = 30`$ ciclos bidirecionais) com ajuste Gaussiano (`Test_Precision_Articulations.py`).
   * Propagação de erros no espaço cartesiano para todas as $`2^6 = 64`$ combinações de pior caso (`Etude_Repetabilite_Cartesienne.py`), gerando o círculo de dispersão no plano XY e a nuvem de erro 3D.

@@ -1,7 +1,7 @@
 """
 Script de génération formelle (Calcul Symbolique CAS) des matrices du MGD Niryo Ned2
 selon la méthode : Transformation Solide × Transformation Articulaire (repères URDF Niryo).
-Génère 4 fichiers HTML dans D:\\NIRYO\\Documentation\\Visualização calculos\\Solide_Articulaire :
+Génère 4 fichiers HTML dans Documentation/Visualisation_Calculs/Solide_Articulaire :
   1) matrices_elementaires_solide_articulaire.html (Toutes les matrices élémentaires Solide × Articulaire)
   2) multiplication_etape_par_etape_solide_articulaire.html (Multiplication étape par étape 2 à 2)
   3) equations_mgd_solide_articulaire.html (Décomposition vectorielle, R0_6, R0_E, r_ij et Px, Py, Pz)
@@ -659,31 +659,30 @@ def generer_html_matrice_0R6():
 
 
 if __name__ == "__main__":
-    dossiers = glob.glob(r"D:\NIRYO\Documentation\*calculos*")
-    if dossiers:
-        dossier_visu = os.path.join(dossiers[0], "Solide_Articulaire")
-        os.makedirs(dossier_visu, exist_ok=True)
-        f1 = os.path.join(dossier_visu, "matrices_elementaires_solide_articulaire.html")
-        f2 = os.path.join(dossier_visu, "multiplication_etape_par_etape_solide_articulaire.html")
-        f3 = os.path.join(dossier_visu, "equations_mgd_solide_articulaire.html")
-        f4 = os.path.join(dossier_visu, "matrice_0R6_solide_articulaire.html")
+    racine_projet = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    dossier_visu = os.path.join(racine_projet, "Documentation", "Visualisation_Calculs", "Solide_Articulaire")
+    os.makedirs(dossier_visu, exist_ok=True)
+    f1 = os.path.join(dossier_visu, "matrices_elementaires_solide_articulaire.html")
+    f2 = os.path.join(dossier_visu, "multiplication_etape_par_etape_solide_articulaire.html")
+    f3 = os.path.join(dossier_visu, "equations_mgd_solide_articulaire.html")
+    f4 = os.path.join(dossier_visu, "matrice_0R6_solide_articulaire.html")
 
-        with open(f1, "w", encoding="utf-8") as f:
-            f.write(generer_html_matrices_elementaires())
-        with open(f2, "w", encoding="utf-8") as f:
-            f.write(generer_html_passo_a_passo())
-        with open(f3, "w", encoding="utf-8") as f:
-            f.write(generer_html_equations())
-        with open(f4, "w", encoding="utf-8") as f:
-            f.write(generer_html_matrice_0R6())
+    with open(f1, "w", encoding="utf-8") as f:
+        f.write(generer_html_matrices_elementaires())
+    with open(f2, "w", encoding="utf-8") as f:
+        f.write(generer_html_passo_a_passo())
+    with open(f3, "w", encoding="utf-8") as f:
+        f.write(generer_html_equations())
+    with open(f4, "w", encoding="utf-8") as f:
+        f.write(generer_html_matrice_0R6())
 
-        # Copie également le script générateur dans le sous-dossier Solide_Articulaire
-        dst_script = os.path.join(dossier_visu, "Generer_HTML_Solide_Articulaire.py")
-        if os.path.abspath(__file__) != os.path.abspath(dst_script):
-            shutil.copyfile(__file__, dst_script)
+    # Copie également le script générateur dans le sous-dossier Solide_Articulaire
+    dst_script = os.path.join(dossier_visu, "Generer_HTML_Solide_Articulaire.py")
+    if os.path.abspath(__file__) != os.path.abspath(dst_script):
+        shutil.copyfile(__file__, dst_script)
 
-        print("Les 4 fichiers HTML ont été générés avec succès dans :", dossier_visu)
-        print(" -", os.path.basename(f1))
-        print(" -", os.path.basename(f2))
-        print(" -", os.path.basename(f3))
-        print(" -", os.path.basename(f4))
+    print("Les 4 fichiers HTML ont été générés avec succès dans :", dossier_visu)
+    print(" -", os.path.basename(f1))
+    print(" -", os.path.basename(f2))
+    print(" -", os.path.basename(f3))
+    print(" -", os.path.basename(f4))

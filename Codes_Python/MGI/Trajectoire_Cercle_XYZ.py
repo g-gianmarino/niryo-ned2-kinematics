@@ -25,7 +25,7 @@ ip_robot = "169.254.200.200"
 #   - None : crée automatiquement un sous-dossier "Exports_CSV" à côté de ce script
 #            (fonctionne sur n'importe quel PC — Windows, Linux ou macOS — sans rien changer)
 #   - Ou indiquez un chemin personnalisé (chaîne de caractères ou Path), par exemple :
-#            DOSSIER_EXPORT_CSV = r"D:\NIRYO\Documentation\Visualização calculos\MGI"
+#            DOSSIER_EXPORT_CSV = r"D:\NIRYO\Documentation\Visualisation_Calculs\MGI"
 #            DOSSIER_EXPORT_CSV = Path.home() / "Desktop" / "Resultats_Niryo"
 DOSSIER_EXPORT_CSV = None
 

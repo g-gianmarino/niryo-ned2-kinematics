@@ -10,7 +10,7 @@ print("\n--- 1. CALCUL DU MODÈLE GÉOMÉTRIQUE DIRECT (SOLIDE x ARTICULAIRE) --
 # 1. Variables symboliques
 J1, J2, J3, J4, J5, J6 = sp.symbols('J1 J2 J3 J4 J5 J6')
 
-# 2. Longueurs géométriques fixes du Niryo Ned2 (en mm) - Base identique à Calcule_Solide_x_Articulaire.py
+# 2. Longueurs géométriques fixes du Niryo Ned2 (en mm) - Base identique à Calcul_Solide_x_Articulaire.py
 L0  = 101.3
 L1  = 65.0
 L2x = 12.0
@@ -99,7 +99,7 @@ calc_R  = sp.lambdify((J1, J2, J3, J4, J5, J6), R0_E_geo, "numpy")
 def extraire_rpy(R):
     """
     Extrait les angles Roll (gamma/phi), Pitch (beta/theta), Yaw (alpha/psi) en radians
-    à partir de la matrice de rotation 3x3 (identique à Calcule_Solide_x_Articulaire.py).
+    à partir de la matrice de rotation 3x3 (identique à Calcul_Solide_x_Articulaire.py).
     """
     r11, r12, r13 = float(R[0, 0]), float(R[0, 1]), float(R[0, 2])
     r21, r22, r23 = float(R[1, 0]), float(R[1, 1]), float(R[1, 2])

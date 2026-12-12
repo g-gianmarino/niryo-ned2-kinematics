@@ -37,7 +37,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Importation du Modèle Cinématique Direct (⁰J_E : ⁰ω_E en haut, ⁰v_E en bas) depuis notre premier script
-from Calcule_MCD_0JE_IHM import calculer_mcd_numerique, VMAX_NIRYO_100_RAD_S, VMAX_BASE_200_RAD_S
+from Calcul_MCD_0JE_IHM import calculer_mcd_numerique, VMAX_NIRYO_100_RAD_S, VMAX_BASE_200_RAD_S
 
 # ==========================================================================================
 # PARAMÈTRES RÉGLABLES : FRÉQUENCE DES MESURES (Hz) ET FENÊTRE DE DÉRIVATION LOCALE (s)
@@ -53,7 +53,7 @@ FREQUENCE_MESURE_HZ = 50.0
 DEMI_FENETRE_DERIVEE_S = 0.18
 
 # Dossier d'export automatique du tableau CSV de validation de la Jacobienne
-DOSSIER_EXPORT_CSV = Path(r"d:\NIRYO\Documentation\Visualização calculos\MCD")
+DOSSIER_EXPORT_CSV = Path(__file__).resolve().parents[2] / "Documentation" / "Visualisation_Calculs" / "MCD"
 
 # Butées angulaires physiques de sécurité de chaque articulation J1..J6 en radians
 # (extraites des fichiers officiels steppers_params.yaml et dynamixels_params.yaml)
