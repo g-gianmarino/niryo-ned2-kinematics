@@ -3,4 +3,5 @@ sympy>=1.12
 scipy>=1.10.0
 matplotlib>=3.7.0
 pyniryo2>=1.0.0
+roslibpy>=1.6.0
 ipython>=8.0.0

@@ -12,20 +12,21 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Heavy installers & external course materials (kept locally only)
+# Heavy installers, reports & external course materials (kept locally only)
 Download NiryoStudio/
 Robótica Klebão/
 Documentation/Documentos Niryo/
 Documentation/Rapports/
 Documentation/Resources_Chocron/
+Recapitulatif_Validation_Rapport.md
 
-# Deprecated approximate models (NCN / NMR & old MGI based on them — kept locally only)
+# Deprecated approximate models (NCN / NMR — kept locally only)
 Códigos_python/MGD/NCN/
 Códigos_python/MGD/NMR/
-Códigos_python/MGI/
-Códigos_python/gerar_html_multiplicacao_sympy.py
+Códigos_python/HTML/Generer_HTML_Multiplication_SymPy.py
 Documentation/Visualização calculos/NCN/
 Documentation/Visualização calculos/NMR/
 
-# Avoid duplicate script copy inside HTML output folder
-Documentation/Visualização calculos/Solide_Articulaire/gerar_html_solide_articulaire.py
+# Avoid duplicate script copy inside HTML output folder & local CSV scratch exports
+Documentation/Visualização calculos/Solide_Articulaire/Generer_HTML_Solide_Articulaire.py
+Códigos_python/MGI/Exports_CSV/

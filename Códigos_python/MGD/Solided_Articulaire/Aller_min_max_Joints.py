@@ -22,7 +22,7 @@ L5x = 9.25
 L5  = 19.7
 L6  = 113.5
 
-print("Construction des matrices de transformation (Solide × Articulaire)...")
+print("Construction des matrices de transformation (Solide x Articulaire)...")
 T0_1 = sp.Matrix([
     [sp.cos(J1), -sp.sin(J1),  0, 0],
     [sp.sin(J1),  sp.cos(J1),  0, 0],
@@ -129,25 +129,33 @@ print("\nModèle prêt en mémoire !")
 
 
 # %% [2] VALIDATION PHYSIQUE ET NUMÉRIQUE SUR LE ROBOT
+import math
 import time
+import traceback
+import numpy as np
 from pyniryo2 import NiryoRobot
 
 # Liste des angles avec des positions variées et extrêmes pour valider le MGD (en degrés)
-testes_graus = [ #tudo a zero para facilitar a leitura
-    [0, 0, 0, 0, 0, 0],                     # 1. Position neutre
-    [-171.88, 0, 0, 0, 0, 0],
-    [171.88, 0, 0, 0, 0, 0],
-    [0, 0, 0, 0, 0, 0],
-    [0,-105, 0, 0, 0, 0],
-    [0, 34.96, 0, 0, 0, 0]
- #   [0, 0, 0, 0, 0, 0],                
- #   [0, 0, 87, 0, 0, 0], 
-  #  [0, 0, 0, 0, 0, 0],                   # 
-   # [0, 0, 0, 119.75, 0, 0],
-   # [0, 0, 0, 0, 0, 0],                # 
-    #[0, 0, 0, 0, 110.17, 0],
-    #[0, 0, 0, 0, 0, 0],                # 
-    #[0, 0, 0, 0, 0, 144.96]                 # 
+testes_graus = [  # tudo a zero para facilitar a leitura
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],          # 1. Position neutre
+    [-171.88, 0.0, 0.0, 0.0, 0.0, 0.0],      # 2. Min J1
+    [171.88, 0.0, 0.0, 0.0, 0.0, 0.0],       # 3. Max J1
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    # [0.0, -105.0, 0.0, 0.0, 0.0, 0.0],     # 4. Min J2 (dehors table)
+    [0.0, -54.0, 0.0, 0.0, 0.0, 0.0],        # 4. Min J2 (sur la table)
+    [0.0, 34.96, 0.0, 0.0, 0.0, 0.0],        # 5. Max J2
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, -76.78, 0.0, 0.0, 0.0],       # 6. Min J3
+    [0.0, 0.0, 87.0, 0.0, 0.0, 0.0],         # 7. Max J3
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, -119.75, 0.0, 0.0],      # 8. Min J4
+    [0.0, 0.0, 0.0, 119.75, 0.0, 0.0],       # 9. Max J4
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, -110.01, 0.0],      # 10. Min J5
+    [0.0, 0.0, 0.0, 0.0, 110.17, 0.0],       # 11. Max J5
+    [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, -144.96],      # 12. Min J6
+    [0.0, 0.0, 0.0, 0.0, 0.0, 144.96],       # 13. Max J6
 ]
 
 print("\n==========================================================")
@@ -164,18 +172,18 @@ try:
         print(f"---[ Point de Test {i+1} ]--------------------------------------")
         print(f"Commande des articulations vers : {angulos_graus}°")
         
-        # Convertit des degrés en radians
-        angulos_comando_rad = [np.radians(a) for a in angulos_graus]
+        # Convertit des degrés en radians (float Python pur pour compatibilité pyniryo2)
+        angulos_comando_rad = [math.radians(float(a)) for a in angulos_graus]
         
         # 1. Commande physiquement le robot
         robot.arm.move_joints(angulos_comando_rad)
         time.sleep(1.0) # Temps pour garantir la stabilisation
         
         # 2. Lit les angles RÉELS des encodeurs (utilisés effectivement dans le calcul)
-        juntas_reais = robot.arm.get_joints() 
+        juntas_reais = [float(a) for a in robot.arm.get_joints()]
         j1, j2, j3, j4, j5, j6 = juntas_reais
-        juntas_reais_deg = [round(float(np.degrees(a)), 3) for a in juntas_reais]
-        juntas_reais_rad = [round(float(a), 4) for a in juntas_reais]
+        juntas_reais_deg = [round(math.degrees(a), 3) for a in juntas_reais]
+        juntas_reais_rad = [round(a, 4) for a in juntas_reais]
         print(f"Angles réels (encodeurs) : {juntas_reais_deg}°  |  {juntas_reais_rad} rad\n")
         
         # 3. Utilise le MGD pour calculer la pose théorique (avec les articulations réelles)
@@ -185,30 +193,30 @@ try:
         
         R_teo = calc_R(j1, j2, j3, j4, j5, j6)
         roll_teo_rad, pitch_teo_rad, yaw_teo_rad = extraire_rpy(R_teo)
-        roll_teo_deg  = np.degrees(roll_teo_rad)
-        pitch_teo_deg = np.degrees(pitch_teo_rad)
-        yaw_teo_deg   = np.degrees(yaw_teo_rad)
+        roll_teo_deg  = math.degrees(roll_teo_rad)
+        pitch_teo_deg = math.degrees(pitch_teo_rad)
+        yaw_teo_deg   = math.degrees(yaw_teo_rad)
         
         # 4. Lit la pose cartésienne que le cerveau interne du robot a calculée (via URDF)
         pose_real = robot.arm.get_pose()
         
         # Convertit de mètres en millimètres (position) et lit l'orientation RPY
-        x_real_mm = pose_real.x * 1000
-        y_real_mm = pose_real.y * 1000
-        z_real_mm = pose_real.z * 1000
+        x_real_mm = float(pose_real.x) * 1000.0
+        y_real_mm = float(pose_real.y) * 1000.0
+        z_real_mm = float(pose_real.z) * 1000.0
         
-        roll_real_rad  = pose_real.roll
-        pitch_real_rad = pose_real.pitch
-        yaw_real_rad   = pose_real.yaw
-        roll_real_deg  = np.degrees(roll_real_rad)
-        pitch_real_deg = np.degrees(pitch_real_rad)
-        yaw_real_deg   = np.degrees(yaw_real_rad)
+        roll_real_rad  = float(pose_real.roll)
+        pitch_real_rad = float(pose_real.pitch)
+        yaw_real_rad   = float(pose_real.yaw)
+        roll_real_deg  = math.degrees(roll_real_rad)
+        pitch_real_deg = math.degrees(pitch_real_rad)
+        yaw_real_deg   = math.degrees(yaw_real_rad)
         
         # 5. Calcule l'écart / erreur absolue (Position et Orientation)
         erro_x = abs(x_teo_mm - x_real_mm)
         erro_y = abs(y_teo_mm - y_real_mm)
         erro_z = abs(z_teo_mm - z_real_mm)
-        erro_global_dist = np.sqrt(erro_x**2 + erro_y**2 + erro_z**2)
+        erro_global_dist = math.sqrt(erro_x**2 + erro_y**2 + erro_z**2)
         
         erro_roll_deg  = diff_angle_deg(roll_teo_deg, roll_real_deg)
         erro_pitch_deg = diff_angle_deg(pitch_teo_deg, pitch_real_deg)
@@ -238,5 +246,6 @@ try:
 
 except Exception as e:
     print(f"\n[!] Erreur lors de la connexion ou de l'opération du robot : {e}")
+    traceback.print_exc()
     print("Vérifiez si le robot est allumé et si le câble/réseau est ok.")
 # %%

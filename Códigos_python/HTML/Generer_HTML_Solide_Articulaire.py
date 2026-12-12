@@ -3,7 +3,7 @@ Script de génération formelle (Calcul Symbolique CAS) des matrices du MGD Niry
 selon la méthode : Transformation Solide × Transformation Articulaire (repères URDF Niryo).
 Génère 4 fichiers HTML dans D:\\NIRYO\\Documentation\\Visualização calculos\\Solide_Articulaire :
   1) matrices_elementaires_solide_articulaire.html (Toutes les matrices élémentaires Solide × Articulaire)
-  2) multiplicacao_passo_a_passo_solide_articulaire.html (Multiplication étape par étape 2 à 2)
+  2) multiplication_etape_par_etape_solide_articulaire.html (Multiplication étape par étape 2 à 2)
   3) equations_mgd_solide_articulaire.html (Décomposition vectorielle, R0_6, R0_E, r_ij et Px, Py, Pz)
   4) matrice_0R6_solide_articulaire.html (Vue dédiée et prête pour le rapport de la matrice de rotation 0R6)
 """
@@ -664,7 +664,7 @@ if __name__ == "__main__":
         dossier_visu = os.path.join(dossiers[0], "Solide_Articulaire")
         os.makedirs(dossier_visu, exist_ok=True)
         f1 = os.path.join(dossier_visu, "matrices_elementaires_solide_articulaire.html")
-        f2 = os.path.join(dossier_visu, "multiplicacao_passo_a_passo_solide_articulaire.html")
+        f2 = os.path.join(dossier_visu, "multiplication_etape_par_etape_solide_articulaire.html")
         f3 = os.path.join(dossier_visu, "equations_mgd_solide_articulaire.html")
         f4 = os.path.join(dossier_visu, "matrice_0R6_solide_articulaire.html")
 
@@ -678,7 +678,7 @@ if __name__ == "__main__":
             f.write(generer_html_matrice_0R6())
 
         # Copie également le script générateur dans le sous-dossier Solide_Articulaire
-        dst_script = os.path.join(dossier_visu, "gerar_html_solide_articulaire.py")
+        dst_script = os.path.join(dossier_visu, "Generer_HTML_Solide_Articulaire.py")
         if os.path.abspath(__file__) != os.path.abspath(dst_script):
             shutil.copyfile(__file__, dst_script)
 
