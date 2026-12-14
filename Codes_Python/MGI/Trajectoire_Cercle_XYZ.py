@@ -61,11 +61,11 @@ orientation_manuelle = None
 #
 # --- Exemple actif : 
 testes_xyz = [
-    [380, 0, 230],     # Centre
-     [380, 70, 230],   # Point 1 (+Y, rayon = 140 mm)
-     [380, 0, 300],     # Point 2 (+Z, rayon = 140 mm)
-     [380, -70, 230],  # Point 3 (-Y, rayon = 140 mm)
-     [380, 0, 160],      # Point 4 (-Z, rayon = 140 mm)
+   [380, 0, 230],     # Centre
+     [380, 140, 230],   # Point 1 (+Y, rayon = 140 mm)
+     [380, 0, 370],     # Point 2 (+Z, rayon = 140 mm)
+     [380, -140, 230],  # Point 3 (-Y, rayon = 140 mm)
+     [380, 0, 90],      # Point 4 (-Z, rayon = 140 mm)
 ]
 
 # --- Autres exemples prêts à l'emploi (tous vérifiés avec pince Ned 2, décommentez celui souhaité) ---

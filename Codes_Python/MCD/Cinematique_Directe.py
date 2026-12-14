@@ -92,7 +92,7 @@ NOMS_JOINTS = ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6"]
 #   - "t_total"      : durée totale du mouvement = 2 * t_acc + t_const (en s)
 #   - "triangulaire" : True si le déplacement angulaire est trop court pour atteindre un palier (t_const = 0)
 
-def profil_1_axe_mode_angle_vitesse(q0, q_cible, v_des_abs, a_max):
+def profil_1_axe_mode_angle_vitesse(q0, q_cible, v_des_abs, a_max):                     #angulo + velocidade
     """
     MODE 1 : Entrées = Angle cible (q_cible) + Vitesse souhaitée (v_des_abs)
              Sortie  = Calcule automatiquement les durées des phases (t_acc, t_const, t_total).
@@ -149,7 +149,7 @@ def profil_1_axe_mode_angle_vitesse(q0, q_cible, v_des_abs, a_max):
     }
 
 
-def profil_1_axe_mode_vitesse_temps(q0, v_des_signee, t_const, a_max):
+def profil_1_axe_mode_vitesse_temps(q0, v_des_signee, t_const, a_max):                      #velocidade + tempo
     """
     MODE 2 : Entrées = Vitesse souhaitée signée (v_des_signee, en rad/s) + Durée du palier constant (t_const, en s)
              Sortie  = Calcule automatiquement l'ANGLE FINAL (q_final) où l'articulation s'arrêtera !
@@ -190,7 +190,7 @@ def profil_1_axe_mode_vitesse_temps(q0, v_des_signee, t_const, a_max):
     }
 
 
-def profil_1_axe_mode_angle_temps(indice_joint, q0, q_cible, t_total_desire, a_confort):
+def profil_1_axe_mode_angle_temps(indice_joint, q0, q_cible, t_total_desire, a_confort):                #angulo + tempo
     """
     MODE 3 : Entrées = Angle cible (q_cible) + Temps TOTAL souhaité (t_total_desire, en s)
              Sortie  = Calcule automatiquement la VITESSE DE PALIER J̇ (en rad/s) !
@@ -275,7 +275,7 @@ def profil_1_axe_mode_angle_temps(indice_joint, q0, q_cible, t_total_desire, a_c
     }
 
 
-def evaluer_profil_a_instant_t(p, t):
+def evaluer_profil_a_instant_t(p, t):                           #posicao e velocidade
     """
     Évalue la position articulaire exacte q(t) [rad] et la vitesse articulaire J̇(t) [rad/s]
     d'une articulation à l'instant 't' (en secondes), selon les 3 phases du trapèze :
@@ -353,7 +353,7 @@ def construire_trajectoire_6_axes(profils, dt=0.05, delai_depart=0.08):
         t_ros = t + delai_depart
         secs = int(t_ros)
         nsecs = int(round((t_ros - secs) * 1e9))
-        points_ros.append({
+        points_ros.append({                             #Lista Posicoes
             "positions": q_traj[k].tolist(),
             "velocities": qd_traj[k].tolist(),
             "time_from_start": {"secs": secs, "nsecs": nsecs},
@@ -544,7 +544,7 @@ def executer_et_mesurer_sur_robot(ip_robot, profils, points_ros, duree_max, freq
         # Abonnements sur /joint_states et /niryo_robot/robot_state + éditeur sur le contrôleur de trajectoire
         sub_js = roslibpy.Topic(client, "/joint_states", "sensor_msgs/JointState")
         sub_rs = roslibpy.Topic(client, "/niryo_robot/robot_state", "niryo_robot_msgs/RobotState")
-        traj_pub = roslibpy.Topic(
+        traj_pub = roslibpy.Topic(                  #Abre canal com ROS
             client,
             "/niryo_robot_follow_joint_trajectory_controller/command",
             "trajectory_msgs/JointTrajectory",
@@ -557,7 +557,7 @@ def executer_et_mesurer_sur_robot(ip_robot, profils, points_ros, duree_max, freq
         # Démarrage de l'acquisition et envoi immédiat de la trajectoire (header.stamp = 0)
         enregistrement_actif.set()
 
-        msg_traj = roslibpy.Message({
+        msg_traj = roslibpy.Message({                               #Trajetoria enviada para ROS
             "header": {"stamp": {"secs": 0, "nsecs": 0}},
             "joint_names": NOMS_JOINTS,
             "points": points_ros,

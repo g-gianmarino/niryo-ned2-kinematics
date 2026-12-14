@@ -42,9 +42,9 @@ To enforce exact joint velocities in rad/s (which standard `move_joints()` overr
 
 ### Elementary Transformations (Solid × Joint)
 
-$$
+```math
 {}^{i-1}T_i = T_{\text{Solide}} \times T_{\text{Articulaire}}(J_i)
-$$
+```
 
 | Transformation | Fixed Solid Rotation | Fixed Solid Translation $`(t_x, t_y, t_z)`$ | Joint Rotation |
 | :---: | :---: | :---: | :---: |
@@ -58,16 +58,16 @@ $$
 
 ### Differential Kinematics (MCD — Full 6 × 6 Jacobian)
 
-$$
+```math
 \begin{bmatrix} {}^0\omega_E \\[4pt] {}^0v_E \end{bmatrix}
 = {}^0J_E(q)\,\dot{q}
 = \begin{bmatrix} {}^0J_\omega(q) \\[4pt] {}^0J_v(q) \end{bmatrix} \dot{q}
 = \begin{bmatrix}
 {}^0z_1 & {}^0z_2 & {}^0z_3 & {}^0z_4 & {}^0z_5 & {}^0z_6 \\[6pt]
-\frac{\partial P_E}{\partial J_1} & \frac{\partial P_E}{\partial J_2} & \frac{\partial P_E}{\partial J_3} & \frac{\partial P_E}{\partial J_4} & \frac{\partial P_E}{\partial J_5} & \frac{\partial P_E}{\partial J_6}
+\dfrac{\partial P_E}{\partial J_1} & \dfrac{\partial P_E}{\partial J_2} & \dfrac{\partial P_E}{\partial J_3} & \dfrac{\partial P_E}{\partial J_4} & \dfrac{\partial P_E}{\partial J_5} & \dfrac{\partial P_E}{\partial J_6}
 \end{bmatrix}
 \begin{bmatrix} \dot{J}_1 \\ \dot{J}_2 \\ \dot{J}_3 \\ \dot{J}_4 \\ \dot{J}_5 \\ \dot{J}_6 \end{bmatrix}
-$$
+```
 
 ---
 

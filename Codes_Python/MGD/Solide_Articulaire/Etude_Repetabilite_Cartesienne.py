@@ -122,7 +122,7 @@ def calculer_pose_mgd(angles_deg):
 # %% [2] PARAMÈTRES DE L'ÉTUDE DE RÉPÉTABILITÉ CARTÉSIENNE (2^6 = 64 COMBINAISONS)
 # Position nominale de Pick & Place mesurée (en degrés)
 angles_nominaux_deg = [6.4, -29.0, -41.3, 0.0, -17.0, 5.5]
-
+#angles_nominaux_deg = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 # Erreur maximale (±) de chaque articulation (en degrés)
 erreurs_joints_deg = [0.017, 0.048, 0.027, 0.113, 0.415, 0.113]
 

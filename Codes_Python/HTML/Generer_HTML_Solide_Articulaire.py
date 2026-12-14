@@ -208,7 +208,6 @@ def generer_html_matrices_elementaires():
 <head>
     <meta charset="utf-8">
     <title>Matrices Élémentaires MGD - Transformation Solide × Articulaire</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {{ font-family: Arial, sans-serif; margin: 25px; font-size: 15px; background-color: white; color: #222; }}
@@ -346,7 +345,6 @@ def generer_html_passo_a_passo():
 <head>
     <meta charset="utf-8">
     <title>Multiplication MGD - Transformation Solide × Articulaire</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {{ font-family: Arial, sans-serif; margin: 20px; font-size: 14px; background-color: white; }}
@@ -416,7 +414,6 @@ def generer_html_equations():
 <head>
     <meta charset="utf-8">
     <title>Équations MGD (Transformation Solide × Articulaire) - Rotation et Position TCP</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {{
@@ -508,7 +505,6 @@ def generer_html_matrice_0R6():
 <head>
     <meta charset="utf-8">
     <title>Matrice de Rotation 0R6 — Niryo Ned2 (Solide × Articulaire)</title>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         body {{
